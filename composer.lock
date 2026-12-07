@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9bd0945c30708b9055c33cb95cc4cf1e",
+    "content-hash": "6443fe27b990098628e222ec5c84e81b",
     "packages": [],
     "packages-dev": [
         {
@@ -242,16 +242,16 @@
         },
         {
             "name": "axolotl-pm/pocketmine-mp",
-            "version": "5.51.3",
+            "version": "5.52.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/axolotl-pm/PocketMine-MP",
-                "reference": "155f7209e725cf70dc0dd684479d791a7310990e"
+                "reference": "c74f799cf1bea81e1aadd875a3f87691d438f7a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/PocketMine-MP/zipball/155f7209e725cf70dc0dd684479d791a7310990e",
-                "reference": "155f7209e725cf70dc0dd684479d791a7310990e",
+                "url": "https://api.github.com/repos/axolotl-pm/PocketMine-MP/zipball/c74f799cf1bea81e1aadd875a3f87691d438f7a0",
+                "reference": "c74f799cf1bea81e1aadd875a3f87691d438f7a0",
                 "shasum": ""
             },
             "require": {
@@ -355,7 +355,7 @@
             ],
             "description": "A server software for Minecraft: Bedrock Edition written in PHP",
             "homepage": "https://pmmp.io",
-            "time": "2026-12-02T01:03:27+00:00"
+            "time": "2026-12-05T08:46:21+00:00"
         },
         {
             "name": "axolotl-pm/xoroshiro128pp",
