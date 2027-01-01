@@ -60,7 +60,6 @@ class Main extends PluginBase {
 			BlockTypeIds::CORAL_FAN,
 			BlockTypeIds::SEA_PICKLE,
 			BlockTypeIds::WATER # [Exception]
-			# TODO: Kelp
 		];
 	}
 
@@ -79,11 +78,5 @@ class Main extends PluginBase {
 		$this->registerEvent(new Sapling());
 		$this->registerEvent(new SmallFlowers());
 		$this->registerEvent(new TallFlowers());
-		# TODO: Kelp
-		# TODO: Mangrove Leaves
-		# TODO: Mangrove Propagule
-		# TODO: Mangrove Propagule
-		# TODO: Moss Block
-		# TODO: Seagrass
 	}
 }
