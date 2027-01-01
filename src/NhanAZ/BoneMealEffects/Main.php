@@ -9,6 +9,7 @@ use NhanAZ\BoneMealEffects\Behavior\Block\GrassBlock;
 use NhanAZ\BoneMealEffects\Behavior\Block\InWater;
 use NhanAZ\BoneMealEffects\Behavior\Plant\Bamboo;
 use NhanAZ\BoneMealEffects\Behavior\Plant\CaveVines;
+use NhanAZ\BoneMealEffects\Behavior\Plant\NativeVegetation;
 use NhanAZ\BoneMealEffects\Behavior\Plant\General;
 use NhanAZ\BoneMealEffects\Behavior\Plant\Sapling;
 use NhanAZ\BoneMealEffects\Particle\BoneMealEffectParticle;
@@ -73,11 +74,8 @@ class Main extends PluginBase {
 		$this->registerEvent(new General());
 		$this->registerEvent(new GrassBlock());
 		$this->registerEvent(new InWater());
+		$this->registerEvent(new NativeVegetation());
 		$this->registerEvent(new Sapling());
-		# TODO: Azalea
-		# TODO: Flowering Azalea
-		# TODO: Fungus
-		# TODO: Glow Lichen
 		# TODO: Kelp
 		# TODO: Mangrove Leaves
 		# TODO: Mangrove Propagule
