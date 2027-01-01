@@ -1,0 +1,11 @@
+name: BoneMealAuditFixture
+version: 1.0.0
+main: BoneMealAuditFixture\Fixture
+api: 5.9.0
+commands:
+  bmeaudit:
+    description: Prepare or inspect a disposable bone meal test fixture
+    permission: bmeaudit.use
+permissions:
+  bmeaudit.use:
+    default: op
