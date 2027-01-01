@@ -6,7 +6,7 @@ This audit targets Axolotl-PM 5.53.1, PHP 8.4 and the locked server source in [c
 
 The plugin adds a visual and sound event. Axolotl-PM owns growth, drops and item consumption. The plugin does not implement missing block mechanics. Underwater substrate effects are an explicit approximation retained for shallow-water cases. They can appear even when Axolotl-PM does not grow an aquatic plant or consume bone meal.
 
-The [BDS audit](BDS-AUDIT.md) records 102 GameTest fixtures and decoded Suite packets. The [Axolotl-PM observations](../tests/bds-gametest/axolotl-observations.json) record 60 Survival interactions with the patched local Golem. The [tall-flower follow-up](../tests/bds-gametest/tall-flower-observations.json) adds eight half-specific tests and a control. The protocol observer received event 2005 at the target where recorded. No graphical client rendering or audio playback was observed.
+The [BDS audit](BDS-AUDIT.md) records 102 baseline GameTest fixtures and decoded Suite packets. The [small-flower audit](SMALL-FLOWERS.md) adds 24 fixture variants and repeated trials. The [Axolotl-PM observations](../tests/bds-gametest/axolotl-observations.json) record 60 Survival interactions with the patched local Golem. The [tall-flower follow-up](../tests/bds-gametest/tall-flower-observations.json) adds eight half-specific tests and a control. The small-flower follow-up adds 12 grass-patch interactions and a control. The protocol observer received event 2005 at the target where recorded. No graphical client rendering or audio playback was observed.
 
 ## Reading the checklist
 
@@ -71,18 +71,18 @@ Install the fixture and the plugin on the test server. As an operator, run `bmea
 | Brown mushroom | N | No direct native bone meal growth handler. No effect. |
 | Crimson fungus | P | Native handler consumes bone meal and may grow on matching nylium. Effect on use. |
 | Warped fungus | P | Native handler consumes bone meal and may grow on matching nylium. Effect on use. |
-| Allium | S | Flower has no direct bone meal handler. No effect. |
-| Azure bluet | S | Flower has no direct bone meal handler. No effect. |
-| Blue orchid | S | Flower has no direct bone meal handler. No effect. |
-| Cornflower | S | Flower has no direct bone meal handler. No effect. |
-| Dandelion | N | Flower has no direct bone meal handler. No effect. |
-| Lily of the valley | S | Flower has no direct bone meal handler. No effect. |
-| Orange tulip | S | Flower has no direct bone meal handler. No effect. |
-| Oxeye daisy | S | Flower has no direct bone meal handler. No effect. |
-| Pink tulip | S | Flower has no direct bone meal handler. No effect. |
-| Poppy | S | Flower has no direct bone meal handler. No effect. |
-| Red tulip | S | Flower has no direct bone meal handler. No effect. |
-| White tulip | S | Flower has no direct bone meal handler. No effect. |
+| Allium | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Azure bluet | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Blue orchid | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Cornflower | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Dandelion | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Lily of the valley | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Orange tulip | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Oxeye daisy | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Pink tulip | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Poppy | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| Red tulip | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
+| White tulip | P | BDS spreads flowers onto nearby grass. The plugin emits with available grass space. Axolotl-PM has no native spread handler. |
 | Lilac | P | The plugin emits on either valid half. DoublePlant has no native bone meal handler. |
 | Peony | P | The plugin emits on either valid half. DoublePlant has no native bone meal handler. |
 | Rose bush | P | The plugin emits on either valid half. DoublePlant has no native bone meal handler. |
@@ -155,7 +155,8 @@ Install the fixture and the plugin on the test server. As an operator, run `bmea
 - Some native handlers return success or consume an item without a block-growth event. The plugin uses state checks for these cases. It does not reproduce native growth or simulate random outcomes.
 - Waterlogged blocks and biome-specific aquatic placement are not modeled. The adjacency check can miss isolated water and can accept a target beside water. Remove or tighten the approximation after native waterlogging and aquatic growth support can be tested.
 - The four tall flowers emit effects only. Their item consumption and drops await native support. Revisit the listener when Axolotl-PM implements fertilizer handling for double plants.
-- When Axolotl-PM adds sea pickles, seagrass, kelp, moss, new flowers or additional saplings, inspect the new block mappings and fertilizer handlers. Add effects after the corresponding native behavior exists, except for the documented tall flowers and underwater approximation.
+- Small flowers emit when nearby grass has space. The plugin does not reproduce random spreading. Revisit this check when Axolotl-PM implements native spreading. See the [small-flower audit](SMALL-FLOWERS.md).
+- When Axolotl-PM adds sea pickles, seagrass, kelp, moss, new flowers or additional saplings, inspect the new block mappings and fertilizer handlers. Add effects after the corresponding native behavior exists, except for the documented flower and underwater approximations.
 - The pinned rooted-dirt handler places hanging roots and returns false after decrementing its local item copy. The Survival fixture retained 64 bone meal while BDS consumed one. Report and retest this behavior upstream.
 - Re-run the checklist after updating Axolotl-PM or Bedrock protocol versions. Capture a real BDS interaction for each disputed case and compare packet positions, sound, item count and world changes. Keep captures private because they can contain account and network information.
 

@@ -31,7 +31,9 @@ final class Fixture extends PluginBase implements Listener {
 		"AZALEA", "FLOWERING_AZALEA", "CRIMSON_FUNGUS", "WARPED_FUNGUS", "GLOW_LICHEN", "TALL_GRASS", "FERN",
 		"SMALL_DRIPLEAF", "BIG_DRIPLEAF_HEAD", "BIG_DRIPLEAF_STEM", "GRASS", "DIRT", "NETHERRACK",
 		"CRIMSON_NYLIUM", "WARPED_NYLIUM", "SAND", "RED_SAND", "GRAVEL", "CLAY", "SEA_PICKLE",
-		"RED_MUSHROOM", "BROWN_MUSHROOM", "DANDELION", "LILAC", "PEONY", "ROSE_BUSH", "SUNFLOWER"
+		"RED_MUSHROOM", "BROWN_MUSHROOM", "ALLIUM", "AZURE_BLUET", "BLUE_ORCHID", "CORNFLOWER", "DANDELION",
+		"LILY_OF_THE_VALLEY", "ORANGE_TULIP", "OXEYE_DAISY", "PINK_TULIP", "POPPY", "RED_TULIP", "WHITE_TULIP",
+		"LILAC", "PEONY", "ROSE_BUSH", "SUNFLOWER"
 	];
 
 	protected function onEnable() : void {
@@ -54,8 +56,8 @@ final class Fixture extends PluginBase implements Listener {
 		}
 		$name = strtoupper($args[0] ?? "");
 		$mode = $args[1] ?? "normal";
-		if (!in_array($name, self::BLOCKS, true) || !in_array($mode, ["normal", "mature", "blocked", "water", "rooted", "nylium"], true)) {
-			$sender->sendMessage("Usage: bmeaudit <block> [normal|mature|blocked|water|rooted|nylium] or bmeaudit state");
+		if (!in_array($name, self::BLOCKS, true) || !in_array($mode, ["normal", "mature", "blocked", "water", "rooted", "nylium", "flowerpatch"], true)) {
+			$sender->sendMessage("Usage: bmeaudit <block> [normal|mature|blocked|water|rooted|nylium|flowerpatch] or bmeaudit state");
 			return true;
 		}
 		if ($world->loadChunk(16, 16) === null) {
@@ -81,6 +83,13 @@ final class Fixture extends PluginBase implements Listener {
 			default => VanillaBlocks::DIRT()
 		};
 		$world->setBlock($target->down(), $support, false);
+		if ($mode === "flowerpatch") {
+			for ($x = -1; $x <= 1; ++$x) {
+				for ($z = -1; $z <= 1; ++$z) {
+					$world->setBlock($target->add($x, -1, $z), VanillaBlocks::GRASS(), false);
+				}
+			}
+		}
 		if ($name === "COCOA_POD") {
 			$world->setBlock($target->south(), VanillaBlocks::JUNGLE_LOG(), false);
 		} elseif ($name === "SUGARCANE") {

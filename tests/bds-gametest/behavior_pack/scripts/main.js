@@ -2,6 +2,30 @@ import * as GameTest from "@minecraft/server-gametest";
 import { ItemStack, BlockPermutation, GameMode } from "@minecraft/server";
 
 const cases = [
+ ["patchallium","allium","grass_block",false,"flowerpatch"],
+ ["patchazurebluet","azure_bluet","grass_block",false,"flowerpatch"],
+ ["patchblueorchid","blue_orchid","grass_block",false,"flowerpatch"],
+ ["patchcornflower","cornflower","grass_block",false,"flowerpatch"],
+ ["patchdandelion","dandelion","grass_block",false,"flowerpatch"],
+ ["patchlilyofthevalley","lily_of_the_valley","grass_block",false,"flowerpatch"],
+ ["patchorangetulip","orange_tulip","grass_block",false,"flowerpatch"],
+ ["patchoxeyedaisy","oxeye_daisy","grass_block",false,"flowerpatch"],
+ ["patchpinktulip","pink_tulip","grass_block",false,"flowerpatch"],
+ ["patchpoppy","poppy","grass_block",false,"flowerpatch"],
+ ["patchredtulip","red_tulip","grass_block",false,"flowerpatch"],
+ ["patchwhitetulip","white_tulip","grass_block",false,"flowerpatch"],
+ ["flowercenter","dandelion","grass_block",false,"flowercenter"],
+ ["flowerone","dandelion","grass_block",false,"flowerone"],
+ ["flowercovered","dandelion","grass_block",false,"flowercovered"],
+ ["flowerdirt","dandelion","grass_block",false,"flowerdirt"],
+ ["flowerfar","dandelion","grass_block",false,"flowerfar"],
+ ["flowernear","dandelion","grass_block",false,"flowernear"],
+ ["flowernear2","dandelion","grass_block",false,"flowernear"],
+ ["flowernear3","dandelion","grass_block",false,"flowernear"],
+ ["flowerwide","dandelion","grass_block",false,"flowerwide"],
+ ["flowerwide2","dandelion","grass_block",false,"flowerwide"],
+ ["flowerwide3","dandelion","grass_block",false,"flowerwide"],
+ ["flowerdirtbase","dandelion","dirt",false,"flowerpatch"],
  ["lilacupper","lilac","grass_block",false,"upperflower"],
  ["peonyupper","peony","grass_block",false,"upperflower"],
  ["rosebushupper","rose_bush","grass_block",false,"upperflower"],
@@ -118,6 +142,21 @@ function reg([name,id,support,solid=false,special=""]) {
    const dim=test.getDimension(), pos=(x,y,z)=>test.worldBlockLocation({x,y,z});
    const put=(x,y,z,t)=>dim.getBlock(pos(x,y,z)).setType("minecraft:"+t);
    for(let x=1;x<=6;x++) for(let z=1;z<=6;z++) {put(x,0,z,"stone");put(x,1,z,"stone");}
+   if(special==="flowerpatch" || special==="flowercovered") {
+    for(let x=0;x<8;x++) for(let z=0;z<8;z++) {
+     put(x,1,z,"grass_block");
+     if(special==="flowercovered" && (x!==3 || z!==3)) put(x,2,z,"stone");
+    }
+   }
+   if(special==="flowerone") put(4,1,3,"grass_block");
+   if(special==="flowernear" || special==="flowerwide") {
+    const radius=special==="flowernear"?1:2;
+    for(let x=3-radius;x<=3+radius;x++) for(let z=3-radius;z<=3+radius;z++) put(x,1,z,"grass_block");
+   }
+   if(special==="flowerdirt") {
+    for(let x=0;x<8;x++) for(let z=0;z<8;z++) put(x,1,z,"dirt");
+   }
+   if(special==="flowerfar") put(0,1,0,"grass_block");
    put(3,1,3,support);
    if(solid && special!=="sideblocked") put(3,2,4,"stone");
    if(special==="log") put(4,2,3,"jungle_log");
@@ -149,7 +188,7 @@ function reg([name,id,support,solid=false,special=""]) {
    const low=(["sideblocked","hang45"].includes(special));
    if(low) {put(3,1,5,"air");if(special.startsWith("hang") && special!=="hangthin") {put(3,1,4,"air");put(3,0,4,"air");put(3,0,5,"air");put(3,-1,4,"stone");put(3,-1,5,"stone");}}
    const precise=["thin","cane","hangthin","aquatic","upper","sideblocked"].includes(special);
-   player.teleport({x:p.x+.5,y:p.y+(special==="upperflower"?-1:special.startsWith("hang") && special!=="hangthin"?-2:low?-1:solid?1:0),z:p.z+(special.startsWith("hang") && special!=="hangthin"?1.5:precise?2.5:1.5)});
+   player.teleport(special==="flowercovered" ? {x:p.x+.5,y:p.y+2,z:p.z+.5} : {x:p.x+.5,y:p.y+(special==="upperflower"?-1:special.startsWith("hang") && special!=="hangthin"?-2:low?-1:solid?1:0),z:p.z+(special.startsWith("hang") && special!=="hangthin"?1.5:precise?2.5:1.5)});
    test.runAtTickTime(5,()=>{
     try {
      const item=new ItemStack("minecraft:bone_meal",64);
@@ -157,7 +196,7 @@ function reg([name,id,support,solid=false,special=""]) {
 
      test.runAfterDelay(2,()=>{
       try {
-       player.setRotation({x:special==="upperflower"?10:special==="hangthin"?29:special==="hang15"?-15:special==="hang30"?-30:special==="hang45"?-45:low ? 0 : precise ? 40 : solid ? 58 : 53,y:180});
+       player.setRotation({x:special==="flowercovered"?90:special==="upperflower"?10:special==="hangthin"?29:special==="hang15"?-15:special==="hang30"?-30:special==="hang45"?-45:low ? 0 : precise ? 40 : solid ? 58 : 53,y:180});
        const before=b.typeId+JSON.stringify(b.permutation.getAllStates());
        let hit; try {hit=player.getBlockFromViewDirection({maxDistance:5})?.block?.location;}catch{}
        if(!hit || hit.x!==p.x || hit.y!==p.y || hit.z!==p.z) {
@@ -169,11 +208,19 @@ function reg([name,id,support,solid=false,special=""]) {
         const stack=player.getComponent("minecraft:inventory")?.container?.getItem(0);
         const after=b.typeId+JSON.stringify(b.permutation.getAllStates());
         const changes=[];
+        let spread=0;
+        if(special.startsWith("flower")) {
+         for(let x=0;x<8;x++) for(let z=0;z<8;z++) for(let y=2;y<=4;y++) {
+          const v=dim.getBlock(pos(x,y,z));
+          if(v && !(x===3 && y===2 && z===3) &&
+           (v.typeId===b.typeId || (["minecraft:dandelion","minecraft:poppy"].includes(b.typeId) && ["minecraft:dandelion","minecraft:poppy"].includes(v.typeId)))) ++spread;
+         }
+        }
         for(let x=1;x<=5;x++) for(let z=1;z<=5;z++) for(let y=2;y<=4;y++){
          const v=dim.getBlock(pos(x,y,z));
          if(v && !["minecraft:air","minecraft:stone","minecraft:water","minecraft:farmland","minecraft:dirt","minecraft:grass_block"].includes(v.typeId)) changes.push(v.typeId);
         }
-        console.warn("BME_RESULT "+JSON.stringify({name,p,hit,loc:player.location,view:player.getViewDirection(),used,count:stack?.amount??0,items:dim.getEntities({type:"minecraft:item",location:p,maxDistance:5}).length-itemsBefore,before,after,near:[...new Set(changes)]}));
+        console.warn("BME_RESULT "+JSON.stringify({name,p,hit,loc:player.location,view:player.getViewDirection(),used,count:stack?.amount??0,spread,items:dim.getEntities({type:"minecraft:item",location:p,maxDistance:5}).length-itemsBefore,before,after,near:[...new Set(changes)]}));
         player.disconnect();test.succeed();
        });
       } catch(e) {console.warn("BME_ERROR "+name+" "+String(e));player.disconnect();test.fail(String(e));}

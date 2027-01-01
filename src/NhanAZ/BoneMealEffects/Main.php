@@ -12,6 +12,7 @@ use NhanAZ\BoneMealEffects\Behavior\Plant\CaveVines;
 use NhanAZ\BoneMealEffects\Behavior\Plant\General;
 use NhanAZ\BoneMealEffects\Behavior\Plant\NativeVegetation;
 use NhanAZ\BoneMealEffects\Behavior\Plant\Sapling;
+use NhanAZ\BoneMealEffects\Behavior\Plant\SmallFlowers;
 use NhanAZ\BoneMealEffects\Behavior\Plant\TallFlowers;
 use NhanAZ\BoneMealEffects\Particle\BoneMealEffectParticle;
 use pocketmine\block\Block;
@@ -76,6 +77,7 @@ class Main extends PluginBase {
 		$this->registerEvent(new InWater());
 		$this->registerEvent(new NativeVegetation());
 		$this->registerEvent(new Sapling());
+		$this->registerEvent(new SmallFlowers());
 		$this->registerEvent(new TallFlowers());
 		# TODO: Kelp
 		# TODO: Mangrove Leaves

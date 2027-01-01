@@ -1,0 +1,289 @@
+{
+  "environment": {
+    "bds": "1.26.71.1",
+    "protocol": 2259,
+    "axolotl": "5.53.1",
+    "observer": "Bedrock Engineering Suite Golem"
+  },
+  "flowers": [
+    {
+      "block": "ALLIUM",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 5,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "AZURE_BLUET",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 4,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "BLUE_ORCHID",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 2,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "CORNFLOWER",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 2,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "DANDELION",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 1,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "LILY_OF_THE_VALLEY",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 3,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "ORANGE_TULIP",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 3,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "OXEYE_DAISY",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 5,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "PINK_TULIP",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 5,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "POPPY",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 4,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "RED_TULIP",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 63,
+        "spread": 2,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    },
+    {
+      "block": "WHITE_TULIP",
+      "initialGrassPatch": {
+        "remaining": 63,
+        "eventType": 2005,
+        "eventData": 0
+      },
+      "spreadFollowUp": {
+        "remaining": 64,
+        "spread": 0,
+        "eventType": null,
+        "eventData": null
+      },
+      "axolotl": {
+        "eventType": 2005,
+        "eventData": 0
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "case": "center grass only",
+      "trials": 1,
+      "consumed": 0,
+      "event2005": 0
+    },
+    {
+      "case": "one adjacent grass",
+      "trials": 1,
+      "consumed": 0,
+      "event2005": 0
+    },
+    {
+      "case": "grass patch covered by stone",
+      "trials": 1,
+      "consumed": 0,
+      "event2005": 0
+    },
+    {
+      "case": "one grass at diagonal distance 3",
+      "trials": 1,
+      "consumed": 0,
+      "event2005": 0
+    },
+    {
+      "case": "dirt under flower with surrounding grass",
+      "trials": 1,
+      "consumed": 1,
+      "event2005": 1
+    },
+    {
+      "case": "3x3 grass patch",
+      "trials": 3,
+      "consumed": 3,
+      "event2005": 3
+    },
+    {
+      "case": "5x5 grass patch",
+      "trials": 3,
+      "consumed": 3,
+      "event2005": 3
+    }
+  ],
+  "whiteTulipRepeats": {
+    "trials": 8,
+    "consumed": 8,
+    "event2005": 8,
+    "spread": [
+      5,
+      4,
+      3,
+      3,
+      6,
+      5,
+      5,
+      5
+    ]
+  },
+  "axolotlControl": {
+    "case": "DANDELION without nearby grass",
+    "eventType": null
+  }
+}
