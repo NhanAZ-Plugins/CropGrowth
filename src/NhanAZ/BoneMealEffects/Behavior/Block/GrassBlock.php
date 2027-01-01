@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace NhanAZ\CropGrowth\Behavior\Block;
+namespace NhanAZ\BoneMealEffects\Behavior\Block;
 
-use NhanAZ\CropGrowth\Main;
+use NhanAZ\BoneMealEffects\Main;
 use pocketmine\block\BlockTypeIds;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerInteractEvent;

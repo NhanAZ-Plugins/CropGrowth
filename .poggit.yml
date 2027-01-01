@@ -1,8 +1,8 @@
---- # Poggit-CI Manifest. Open the CI at https://poggit.pmmp.io/ci/NhanAZ/CropGrowth
+--- # Poggit-CI Manifest. Open the CI at https://poggit.pmmp.io/ci/NhanAZ/BoneMealEffects
 build-by-default: true
 branches:
 - main
 projects:
-  CropGrowth:
+  BoneMealEffects:
     path: ""
 ...

@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - name: Check out CropGrowth
+      - name: Check out BoneMealEffects
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check out pinned Axolotl-PM source
@@ -62,13 +62,13 @@ jobs:
           BUILD_METADATA: ${{ steps.build.outputs.metadata }}
         run: |
           set -euo pipefail
-          php -r '$p=new Phar(getenv("PHAR_PATH")); foreach(["plugin.yml","LICENSE","src/NhanAZ/CropGrowth/Main.php","src/NhanAZ/CropGrowth/Behavior/Plant/General.php"] as $f){if(!$p->offsetExists($f)){throw new RuntimeException("Missing PHAR entry: ".$f);}} $m=json_decode(file_get_contents(getenv("BUILD_METADATA")),true,512,JSON_THROW_ON_ERROR); if(hash_file("sha256",getenv("PHAR_PATH"))!==$m["data"]["sha256"]){throw new RuntimeException("PHAR digest mismatch");}'
+          php -r '$p=new Phar(getenv("PHAR_PATH")); foreach(["plugin.yml","LICENSE","src/NhanAZ/BoneMealEffects/Main.php","src/NhanAZ/BoneMealEffects/Behavior/Plant/General.php","src/NhanAZ/BoneMealEffects/Particle/BoneMealEffectParticle.php"] as $f){if(!$p->offsetExists($f)){throw new RuntimeException("Missing PHAR entry: ".$f);}} $m=json_decode(file_get_contents(getenv("BUILD_METADATA")),true,512,JSON_THROW_ON_ERROR); if(hash_file("sha256",getenv("PHAR_PATH"))!==$m["data"]["sha256"]){throw new RuntimeException("PHAR digest mismatch");}'
           cp "$BUILD_METADATA" build/devtools-build.json
 
       - name: Upload verified build artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: CropGrowth-${{ github.sha }}
+          name: BoneMealEffects-${{ github.sha }}
           path: |
             ${{ steps.build.outputs.phar }}
             build/devtools-build.json

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace NhanAZ\CropGrowth\Behavior\Plant;
+namespace NhanAZ\BoneMealEffects\Behavior\Plant;
 
-use NhanAZ\CropGrowth\Main;
+use NhanAZ\BoneMealEffects\Main;
 use pocketmine\block\CaveVines as PMCaveVines;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerInteractEvent;

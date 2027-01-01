@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace NhanAZ\CropGrowth;
+namespace NhanAZ\BoneMealEffects;
 
-use NhanAZ\CropGrowth\Behavior\Block\DirtBlock;
-use NhanAZ\CropGrowth\Behavior\Block\GrassBlock;
-use NhanAZ\CropGrowth\Behavior\Block\InWater;
-use NhanAZ\CropGrowth\Behavior\Plant\Bamboo;
-use NhanAZ\CropGrowth\Behavior\Plant\CaveVines;
-use NhanAZ\CropGrowth\Behavior\Plant\Flower;
-use NhanAZ\CropGrowth\Behavior\Plant\General;
-use NhanAZ\CropGrowth\Behavior\Plant\Sapling;
-use NhanAZ\CropGrowth\Behavior\Plant\SeaPickle;
-use NhanAZ\CropGrowth\Particle\CropGrowthParticle;
-use NhanAZ\CropGrowth\Sound\BoneMealUseSound;
-use NhanAZ\CropGrowth\Utils\Math;
+use NhanAZ\BoneMealEffects\Behavior\Block\DirtBlock;
+use NhanAZ\BoneMealEffects\Behavior\Block\GrassBlock;
+use NhanAZ\BoneMealEffects\Behavior\Block\InWater;
+use NhanAZ\BoneMealEffects\Behavior\Plant\Bamboo;
+use NhanAZ\BoneMealEffects\Behavior\Plant\CaveVines;
+use NhanAZ\BoneMealEffects\Behavior\Plant\Flower;
+use NhanAZ\BoneMealEffects\Behavior\Plant\General;
+use NhanAZ\BoneMealEffects\Behavior\Plant\Sapling;
+use NhanAZ\BoneMealEffects\Behavior\Plant\SeaPickle;
+use NhanAZ\BoneMealEffects\Particle\BoneMealEffectParticle;
+use NhanAZ\BoneMealEffects\Sound\BoneMealUseSound;
+use NhanAZ\BoneMealEffects\Utils\Math;
 use pocketmine\block\Block;
 use pocketmine\block\BlockTypeIds;
 use pocketmine\event\Listener;
@@ -33,7 +33,7 @@ class Main extends PluginBase {
 	public static function onGrow(Block $block) : void {
 		$blockPos = $block->getPosition();
 		$world = $blockPos->getWorld();
-		$world->addParticle($blockPos, new CropGrowthParticle());
+		$world->addParticle($blockPos, new BoneMealEffectParticle());
 		$world->addSound(Math::center($blockPos), new BoneMealUseSound());
 	}
 

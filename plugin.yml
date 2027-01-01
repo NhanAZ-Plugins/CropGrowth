@@ -1,9 +1,9 @@
 ---
-name: CropGrowth
+name: BoneMealEffects
 version: 3.1.1
-main: NhanAZ\CropGrowth\Main
+main: NhanAZ\BoneMealEffects\Main
 author: NhanAZ
 api: 5.9.0
-website: https://github.com/NhanAZ-Plugins/CropGrowth
-description: Play particle and sound when using bone meal on crops
+website: https://github.com/NhanAZ-Plugins/BoneMealEffects
+description: Show particles and play sounds when using bone meal on supported plants
 ...

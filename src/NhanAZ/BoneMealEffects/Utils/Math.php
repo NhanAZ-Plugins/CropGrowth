@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace NhanAZ\CropGrowth\Utils;
+namespace NhanAZ\BoneMealEffects\Utils;
 
 use pocketmine\math\Vector3;
 

@@ -2,23 +2,27 @@
 
 declare(strict_types=1);
 
-namespace NhanAZ\CropGrowth\Behavior\Block;
+namespace NhanAZ\BoneMealEffects\Behavior\Block;
 
-use NhanAZ\CropGrowth\Main;
+use NhanAZ\BoneMealEffects\Main;
 use pocketmine\block\BlockTypeIds;
-use pocketmine\block\Dirt;
-use pocketmine\block\utils\DirtType;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\math\Facing;
 
-class DirtBlock implements Listener {
+class InWater implements Listener {
 
 	public function onPlayerInteract(PlayerInteractEvent $event) : void {
 		$block = $event->getBlock();
 		if (Main::isUseBoneMeal($event->getItem(), $event->getAction())) {
-			if ($block instanceof Dirt) {
-				if ($block->getDirtType()->equals(DirtType::NORMAL()) || $block->getDirtType()->equals(DirtType::COARSE())) {
+			$blocksForAquaticPlants = [
+				BlockTypeIds::CLAY,
+				BlockTypeIds::GRAVEL,
+				BlockTypeIds::RED_SAND,
+				BlockTypeIds::SAND
+			];
+			foreach ($blocksForAquaticPlants as $blockForAquaticPlant) {
+				if ($block->getTypeId() === $blockForAquaticPlant) {
 					foreach (Main::aquaticPlantsTypeIds() as $aquaticPlantTypeId) {
 						if ($block->getSide(Facing::UP)->getTypeId() === $aquaticPlantTypeId) {
 							if (Main::isInWater($block->getSide(Facing::UP))) {
@@ -27,14 +31,8 @@ class DirtBlock implements Listener {
 							}
 						}
 					}
-					return;
 				}
-				if ($block->getDirtType()->equals(DirtType::ROOTED())) {
-					if ($block->getSide(Facing::DOWN)->getTypeId() === BlockTypeIds::AIR) {
-						Main::onGrow($block);
-					}
-					return;
-				}
+				break;
 			}
 		}
 	}

@@ -1,10 +1,10 @@
-# CropGrowth
+# BoneMealEffects
 
 Play bone meal growth effects for supported plants on Axolotl-PM
 
-[![CI](https://github.com/NhanAZ-Plugins/CropGrowth/actions/workflows/build.yml/badge.svg)](https://github.com/NhanAZ-Plugins/CropGrowth/actions/workflows/build.yml)
-[![Latest release](https://img.shields.io/github/v/release/NhanAZ-Plugins/CropGrowth)](https://github.com/NhanAZ-Plugins/CropGrowth/releases/latest)
-[![License](https://img.shields.io/github/license/NhanAZ-Plugins/CropGrowth)](https://github.com/NhanAZ-Plugins/CropGrowth/blob/main/LICENSE)
+[![CI](https://github.com/NhanAZ-Plugins/BoneMealEffects/actions/workflows/build.yml/badge.svg)](https://github.com/NhanAZ-Plugins/BoneMealEffects/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/NhanAZ-Plugins/BoneMealEffects)](https://github.com/NhanAZ-Plugins/BoneMealEffects/releases/latest)
+[![License](https://img.shields.io/github/license/NhanAZ-Plugins/BoneMealEffects)](https://github.com/NhanAZ-Plugins/BoneMealEffects/blob/main/LICENSE)
 [![Discord](https://img.shields.io/discord/986553214889517088?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/j2X83ujT6c)
 
 
@@ -14,7 +14,7 @@ The plugin listens for right clicks with bone meal. It adds an effect for suppor
 
 There are no commands, permissions or configuration options.
 
-![CropGrowth example](https://user-images.githubusercontent.com/60387689/178136951-db5c3b65-80c2-462b-b3cf-50b90992d7b5.png)
+![BoneMealEffects example](https://user-images.githubusercontent.com/60387689/178136951-db5c3b65-80c2-462b-b3cf-50b90992d7b5.png)
 
 ## Requirements and compatibility
 
@@ -25,7 +25,9 @@ The plugin declares API `5.9.0` as its minimum. The current PHPStan and build ch
 
 ## Installation
 
-Download `CropGrowth.phar` from a verified [GitHub release](https://github.com/NhanAZ-Plugins/CropGrowth/releases), place it in the server's `plugins/` directory and restart the server.
+Download `BoneMealEffects.phar` from a verified [GitHub release](https://github.com/NhanAZ-Plugins/BoneMealEffects/releases), place it in the server's `plugins/` directory and restart the server.
+
+If upgrading from CropGrowth, remove `CropGrowth.phar` before installing `BoneMealEffects.phar` to avoid loading both plugins.
 
 ## Building and testing
 
