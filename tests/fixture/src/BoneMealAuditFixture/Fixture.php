@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BoneMealAuditFixture;
 
+use pocketmine\block\DoublePlant;
 use pocketmine\block\GlowLichen;
 use pocketmine\block\utils\Ageable;
 use pocketmine\block\utils\DirtType;
@@ -30,7 +31,7 @@ final class Fixture extends PluginBase implements Listener {
 		"AZALEA", "FLOWERING_AZALEA", "CRIMSON_FUNGUS", "WARPED_FUNGUS", "GLOW_LICHEN", "TALL_GRASS", "FERN",
 		"SMALL_DRIPLEAF", "BIG_DRIPLEAF_HEAD", "BIG_DRIPLEAF_STEM", "GRASS", "DIRT", "NETHERRACK",
 		"CRIMSON_NYLIUM", "WARPED_NYLIUM", "SAND", "RED_SAND", "GRAVEL", "CLAY", "SEA_PICKLE",
-		"RED_MUSHROOM", "BROWN_MUSHROOM", "DANDELION", "SUNFLOWER"
+		"RED_MUSHROOM", "BROWN_MUSHROOM", "DANDELION", "LILAC", "PEONY", "ROSE_BUSH", "SUNFLOWER"
 	];
 
 	protected function onEnable() : void {
@@ -102,7 +103,7 @@ final class Fixture extends PluginBase implements Listener {
 			$block->setFaces([Facing::DOWN]);
 		}
 		$world->setBlock($target, $block, false);
-		if ($name === "SMALL_DRIPLEAF") {
+		if ($name === "SMALL_DRIPLEAF" || $block instanceof DoublePlant) {
 			$world->setBlock($target->up(), (clone $block)->setTop(true), false);
 		}
 		if ($mode === "blocked") {

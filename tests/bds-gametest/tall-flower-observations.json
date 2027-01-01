@@ -1,0 +1,56 @@
+[
+  {
+    "case": "LILAC",
+    "half": "bottom",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "LILAC",
+    "half": "top",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "PEONY",
+    "half": "bottom",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "PEONY",
+    "half": "top",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "ROSE_BUSH",
+    "half": "bottom",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "ROSE_BUSH",
+    "half": "top",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "SUNFLOWER",
+    "half": "bottom",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "SUNFLOWER",
+    "half": "top",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "DANDELION",
+    "half": "single",
+    "remaining": 64,
+    "levelEvent2005": false
+  }
+]

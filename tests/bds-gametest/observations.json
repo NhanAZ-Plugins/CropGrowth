@@ -782,5 +782,37 @@
     "remaining": 64,
     "levelEvent2005": false,
     "itemEntityDelta": 0
+  },
+  {
+    "case": "lilacupper",
+    "before": "minecraft:lilac{\"double_plant_type\":\"syringa\",\"upper_block_bit\":true}",
+    "after": "minecraft:lilac{\"double_plant_type\":\"syringa\",\"upper_block_bit\":true}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 1
+  },
+  {
+    "case": "peonyupper",
+    "before": "minecraft:peony{\"double_plant_type\":\"paeonia\",\"upper_block_bit\":true}",
+    "after": "minecraft:peony{\"double_plant_type\":\"paeonia\",\"upper_block_bit\":true}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 1
+  },
+  {
+    "case": "rosebushupper",
+    "before": "minecraft:rose_bush{\"double_plant_type\":\"rose\",\"upper_block_bit\":true}",
+    "after": "minecraft:rose_bush{\"double_plant_type\":\"rose\",\"upper_block_bit\":true}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 1
+  },
+  {
+    "case": "sunflowerupper",
+    "before": "minecraft:sunflower{\"double_plant_type\":\"sunflower\",\"upper_block_bit\":true}",
+    "after": "minecraft:sunflower{\"double_plant_type\":\"sunflower\",\"upper_block_bit\":true}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 1
   }
 ]

@@ -2,6 +2,10 @@ import * as GameTest from "@minecraft/server-gametest";
 import { ItemStack, BlockPermutation, GameMode } from "@minecraft/server";
 
 const cases = [
+ ["lilacupper","lilac","grass_block",false,"upperflower"],
+ ["peonyupper","peony","grass_block",false,"upperflower"],
+ ["rosebushupper","rose_bush","grass_block",false,"upperflower"],
+ ["sunflowerupper","sunflower","grass_block",false,"upperflower"],
  ["coarsewater","coarse_dirt","stone",true,"water"],
  ["mudwater","mud","stone",true,"water"],
  ["podzolwater","podzol","stone",true,"water"],
@@ -123,8 +127,12 @@ function reg([name,id,support,solid=false,special=""]) {
    if(special==="blocked") put(3,3,3,"stone");
    if(special==="nylium") put(4,2,3,"crimson_nylium");
    if(special==="water") {put(3,3,3,"water");put(4,3,3,"water");put(2,3,3,"water");}
-   const p=pos(3,2,3), b=dim.getBlock(p);
-   b.setPermutation(resolveId(id));
+   const p=pos(3,special==="upperflower"?3:2,3), b=dim.getBlock(p);
+   if(special==="upperflower") {
+    const bottom=dim.getBlock(pos(3,2,3));
+    bottom.setPermutation(resolveId(id));
+    b.setPermutation(bottom.permutation.withState("upper_block_bit",true));
+   } else b.setPermutation(resolveId(id));
    if(special==="small") {let st=b.permutation.getAllStates(); if("upper_block_bit" in st) {b.setPermutation(b.permutation.withState("upper_block_bit",false)); dim.getBlock(pos(3,3,3)).setPermutation(b.permutation.withState("upper_block_bit",true));}}
    if(special==="petalsmax" && "growth" in b.permutation.getAllStates()) b.setPermutation(b.permutation.withState("growth",3));
    if(special==="beetmax") b.setPermutation(b.permutation.withState("growth",7));
@@ -141,7 +149,7 @@ function reg([name,id,support,solid=false,special=""]) {
    const low=(["sideblocked","hang45"].includes(special));
    if(low) {put(3,1,5,"air");if(special.startsWith("hang") && special!=="hangthin") {put(3,1,4,"air");put(3,0,4,"air");put(3,0,5,"air");put(3,-1,4,"stone");put(3,-1,5,"stone");}}
    const precise=["thin","cane","hangthin","aquatic","upper","sideblocked"].includes(special);
-   player.teleport({x:p.x+.5,y:p.y+(special.startsWith("hang") && special!=="hangthin"?-2:low?-1:solid?1:0),z:p.z+(special.startsWith("hang") && special!=="hangthin"?1.5:precise?2.5:1.5)});
+   player.teleport({x:p.x+.5,y:p.y+(special==="upperflower"?-1:special.startsWith("hang") && special!=="hangthin"?-2:low?-1:solid?1:0),z:p.z+(special.startsWith("hang") && special!=="hangthin"?1.5:precise?2.5:1.5)});
    test.runAtTickTime(5,()=>{
     try {
      const item=new ItemStack("minecraft:bone_meal",64);
@@ -149,7 +157,7 @@ function reg([name,id,support,solid=false,special=""]) {
 
      test.runAfterDelay(2,()=>{
       try {
-       player.setRotation({x:special==="hangthin"?29:special==="hang15"?-15:special==="hang30"?-30:special==="hang45"?-45:low ? 0 : precise ? 40 : solid ? 58 : 53,y:180});
+       player.setRotation({x:special==="upperflower"?10:special==="hangthin"?29:special==="hang15"?-15:special==="hang30"?-30:special==="hang45"?-45:low ? 0 : precise ? 40 : solid ? 58 : 53,y:180});
        const before=b.typeId+JSON.stringify(b.permutation.getAllStates());
        let hit; try {hit=player.getBlockFromViewDirection({maxDistance:5})?.block?.location;}catch{}
        if(!hit || hit.x!==p.x || hit.y!==p.y || hit.z!==p.z) {

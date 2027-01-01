@@ -12,7 +12,7 @@ Play bone meal growth effects for supported plants on Axolotl-PM
 
 The plugin adds the Bedrock bone meal sound and green particle event for supported Axolotl-PM interactions. Axolotl-PM remains responsible for growth, drops and item use. Sapling effects follow player-triggered structure growth. Some interactions use state checks before the server handles the block, so a later cancellation can still leave an effect.
 
-Underwater substrate effects are an approximation for shallow water. They do not add waterlogging or aquatic growth to Axolotl-PM. Direct sea pickle and unsupported flower interactions do not emit effects.
+Underwater substrate effects are an approximation for shallow water. They do not add waterlogging or aquatic growth to Axolotl-PM. Lilac, peony, rose bush and sunflower emit the BDS effect on either half. Their bone meal consumption and flower drops await native support. Direct sea pickle and single-flower interactions do not emit effects.
 
 The [behavior audit](docs/BEHAVIOR-AUDIT.md) lists native block behavior, limitations and the roadmap. The [BDS audit](docs/BDS-AUDIT.md) records GameTest results and Suite packet observations.
 

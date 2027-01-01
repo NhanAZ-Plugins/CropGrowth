@@ -6,14 +6,14 @@ The reference server was the official Windows BDS 1.26.71.1, using protocol 2259
 
 The [GameTest pack](../tests/bds-gametest/behavior_pack) builds a small fixture and uses a simulated player's normal interaction. The script does not implement fertilizer behavior. The separate Bedrock Engineering Suite Golem observed the BDS connection. Decoded server-to-client LevelEvent packets were matched to the test's target position and time window. The [observations](../tests/bds-gametest/observations.json) contain the target block states, remaining item count, nearby item-entity delta and matching event result.
 
-The 98 rows represent individual fixtures and state variants, each sampled once. A matching event 2005 indicates that the observer received the bone meal event at the target. It does not establish visual rendering or audible playback. A target state marked unchanged can still have produced growth elsewhere or dropped an item. The item-entity delta is a local count within five blocks and may include unrelated entities. GameTest inventory behavior can differ from a graphical client. The [repeated samples](../tests/bds-gametest/repeated-observations.json) provide additional observations for selected cases.
+The 102 rows represent individual fixtures and state variants, each sampled once. Four follow-up fixtures target the upper halves of tall flowers. A matching event 2005 indicates that the observer received the bone meal event at the target. It does not establish visual rendering or audible playback. A target state marked unchanged can still have produced growth elsewhere or dropped an item. The item-entity delta is a local count within five blocks and may include unrelated entities. GameTest inventory behavior can differ from a graphical client. The [repeated samples](../tests/bds-gametest/repeated-observations.json) provide additional observations for selected cases.
 
 ## Results that affect the plugin
 
 | Case | BDS observation | Axolotl-PM 5.53.1 and plugin |
 |---|---|---|
 | Single flowers | The tested flowers did not consume bone meal or send event 2005. | The tested dandelion also produced no event. |
-| Double flowers | Lilac, peony, rose bush and sunflower consumed one item and sent 2005. A sunflower sample also produced an item entity. | The tested sunflower had no native fertilizer action or plugin event. The plugin leaves unsupported double flowers disabled. |
+| Double flowers | Lilac, peony, rose bush and sunflower consumed one item and sent 2005 on either half. The lower-half samples produced an item entity. | The plugin now sends 2005 on the clicked half. All eight Survival tests retained 64 bone meal because native fertilizer handling is absent. Flower drops and consumption await Axolotl-PM support. |
 | Sea pickle | A pickle on live coral consumed one item, changed its cluster state and sent 2005. | Direct use produced no event or consumption. The native handler is absent. |
 | Moss and pale moss | Both tested blocks consumed one item and sent 2005. | No matching fertilizer handler exists in the pinned source. The plugin leaves them disabled. |
 | Short grass and fern | Both changed into double plants and sent 2005. The GameTest inventory remained at 64 in these samples. | Both produced 2005 and consumed one item in the Survival fixture. |
@@ -22,9 +22,9 @@ The 98 rows represent individual fixtures and state variants, each sampled once.
 | Nylium | Crimson produced 2005 in 7 of 12 repeated trials and warped in 12 of 12. | The native handler consumes on an open top. The plugin follows that use, including attempts that yield no vegetation. |
 | Dark oak | A single sapling produced no event or consumption in 12 trials. | The pinned tree factory lacks dark oak support. The plugin does not emit an effect. A 2×2 group remains untested. |
 
-The BDS samples also include immature and mature crops, blocked growth, both nylium types, netherrack with and without nearby nylium, and directly tested plants. The [Axolotl-PM observations](../tests/bds-gametest/axolotl-observations.json) record 60 Survival interactions. The local Suite extension sent a block transaction to the test server. The packet result was matched at the target and the remaining count was read from the server fixture. Block state IDs are specific to the pinned server build.
+The BDS samples also include immature and mature crops, blocked growth, both nylium types, netherrack with and without nearby nylium, and directly tested plants. The [Axolotl-PM observations](../tests/bds-gametest/axolotl-observations.json) record 60 Survival interactions. The [tall-flower follow-up](../tests/bds-gametest/tall-flower-observations.json) records eight half-specific tests and a dandelion control. The local Suite extension sent a block transaction to the test server. The packet result was matched at the target and the remaining count was read from the server fixture. Block state IDs are specific to the pinned server build.
 
-The BDS fixtures were in the Overworld. The biome and seed were not recorded. The samples do not establish behavior across biomes, every plant state, both halves of each plant or every blocked arrangement. Direct seagrass and kelp interactions still need a valid underwater fixture. The repeated counts describe these trials and do not establish a general probability.
+The BDS fixtures were in the Overworld. The biome and seed were not recorded. The samples do not establish behavior across biomes, every plant state or every blocked arrangement. Both halves were tested for the four tall flowers. Direct seagrass and kelp interactions still need a valid underwater fixture. The repeated counts describe these trials and do not establish a general probability.
 
 ## Reproducing the tests
 
@@ -159,3 +159,7 @@ The complete target states and item-entity deltas are in the observation JSON. T
 | `graveldry` | no | 0 | no |
 | `claydry` | no | 0 | no |
 | `warpedblocked` | no | 0 | no |
+| `lilacupper` | no | 1 | yes |
+| `peonyupper` | no | 1 | yes |
+| `rosebushupper` | no | 1 | yes |
+| `sunflowerupper` | no | 1 | yes |
