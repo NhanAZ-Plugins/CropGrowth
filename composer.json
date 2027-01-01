@@ -18,6 +18,9 @@
             "no-api": true
         }
     ],
+    "scripts": {
+        "analyse": "phpstan analyse --configuration=phpstan.neon.dist --no-progress"
+    },
     "config": {
         "allow-plugins": false,
         "platform": {

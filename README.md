@@ -29,6 +29,15 @@ Download `CropGrowth.phar` from a verified [GitHub release](https://github.com/N
 
 ## Building and testing
 
+Install the locked development dependencies and run PHPStan locally.
+
+```sh
+composer install --no-interaction --prefer-dist --no-scripts --no-plugins
+composer analyse
+```
+
+The analysis uses level `max`, checks `src/`, and targets PHP 8.1. The locked Axolotl-PM dependency supplies the server API types. PHPStan stores its local cache in `.phpstan-cache/`.
+
 The [build workflow](.github/workflows/build.yml) installs locked Composer development dependencies, runs PHPStan level max, builds the PHAR with [DevTools](https://github.com/AxolotlBucketLabs/DevTools), and verifies its contents and digest. The workflow pins its build tools and Axolotl-PM source. A clean server startup check verifies that the PHAR loads. Particle and sound behavior with a Bedrock client requires an in-game check.
 
 ## License and support
