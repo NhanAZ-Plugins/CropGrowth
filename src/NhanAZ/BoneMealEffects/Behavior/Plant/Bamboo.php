@@ -37,33 +37,24 @@ class Bamboo implements Listener {
 	}
 
 	private function isCanGrow(Block $block) : bool {
-		$block = $this->seekToTop($block);
-		if ($this->getBamboHeight($block) >= $this->getMaxHeight($block->getPosition()->getFloorX(), $block->getPosition()->getFloorZ())) {
+		$position = $block->getPosition();
+		$maxHeight = $this->getMaxHeight($position->getFloorX(), $position->getFloorZ());
+		$height = 1;
+		$top = $block;
+		// Stop as soon as the connected column reaches the growth limit.
+		while ($height < $maxHeight && ($next = $top->getSide(Facing::UP))->getTypeId() === BlockTypeIds::BAMBOO) {
+			$top = $next;
+			++$height;
+		}
+		if ($height >= $maxHeight) {
 			return false;
 		}
-		$block = $block->getSide(Facing::UP);
-		if ($block->canBeReplaced()) {
-			return true;
+		$bottom = $block;
+		while ($height < $maxHeight && ($next = $bottom->getSide(Facing::DOWN))->getTypeId() === BlockTypeIds::BAMBOO) {
+			$bottom = $next;
+			++$height;
 		}
-		return false;
-	}
-
-	private function getBamboHeight(Block $block) : int {
-		$world = $block->getPosition()->getWorld();
-		$height = 0;
-		while ($world->getBlock($block->getPosition()->subtract(0, $height, 0))->getTypeId() === BlockTypeIds::BAMBOO) {
-			$height++;
-		}
-		return $height;
-	}
-
-	private function seekToTop(Block $block) : Block {
-		$world = $block->getPosition()->getWorld();
-		$top = $block;
-		while ((($next = $world->getBlock($top->getPosition()->up()))->getTypeId() === BlockTypeIds::BAMBOO)) {
-			$top = $next;
-		}
-		return $top;
+		return $height < $maxHeight && $top->getSide(Facing::UP)->canBeReplaced();
 	}
 
 	/**

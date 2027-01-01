@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Check adjacent grass first when evaluating small flower effects.
+- Stop scanning bamboo columns once they reach their growth limit.
 
 ## 4.0.0 - 2027-01-01
 
