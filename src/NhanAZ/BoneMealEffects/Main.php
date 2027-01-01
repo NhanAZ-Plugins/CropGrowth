@@ -13,7 +13,6 @@ use NhanAZ\BoneMealEffects\Behavior\Plant\General;
 use NhanAZ\BoneMealEffects\Behavior\Plant\NativeVegetation;
 use NhanAZ\BoneMealEffects\Behavior\Plant\Sapling;
 use NhanAZ\BoneMealEffects\Particle\BoneMealEffectParticle;
-use NhanAZ\BoneMealEffects\Utils\Math;
 use pocketmine\block\Block;
 use pocketmine\block\BlockTypeIds;
 use pocketmine\event\Listener;
@@ -30,7 +29,7 @@ class Main extends PluginBase {
 	public static function onGrow(Block $block) : void {
 		$blockPos = $block->getPosition();
 		$world = $blockPos->getWorld();
-		$world->addParticle(Math::center($blockPos), new BoneMealEffectParticle());
+		$world->addParticle($blockPos, new BoneMealEffectParticle());
 	}
 
 	public static function isUseBoneMeal(PlayerInteractEvent $event) : bool {
