@@ -18,7 +18,6 @@ class Sapling implements Listener {
 			$saplingsTypeIds = [
 				BlockTypeIds::ACACIA_SAPLING,
 				BlockTypeIds::BIRCH_SAPLING,
-				BlockTypeIds::DARK_OAK_SAPLING,
 				BlockTypeIds::JUNGLE_SAPLING,
 				BlockTypeIds::OAK_SAPLING,
 				BlockTypeIds::SPRUCE_SAPLING

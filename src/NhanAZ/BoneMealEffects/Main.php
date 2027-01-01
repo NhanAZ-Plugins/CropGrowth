@@ -9,10 +9,8 @@ use NhanAZ\BoneMealEffects\Behavior\Block\GrassBlock;
 use NhanAZ\BoneMealEffects\Behavior\Block\InWater;
 use NhanAZ\BoneMealEffects\Behavior\Plant\Bamboo;
 use NhanAZ\BoneMealEffects\Behavior\Plant\CaveVines;
-use NhanAZ\BoneMealEffects\Behavior\Plant\Flower;
 use NhanAZ\BoneMealEffects\Behavior\Plant\General;
 use NhanAZ\BoneMealEffects\Behavior\Plant\Sapling;
-use NhanAZ\BoneMealEffects\Behavior\Plant\SeaPickle;
 use NhanAZ\BoneMealEffects\Particle\BoneMealEffectParticle;
 use NhanAZ\BoneMealEffects\Utils\Math;
 use pocketmine\block\Block;
@@ -72,12 +70,10 @@ class Main extends PluginBase {
 		$this->registerEvent(new Bamboo());
 		$this->registerEvent(new CaveVines());
 		$this->registerEvent(new DirtBlock());
-		$this->registerEvent(new Flower());
 		$this->registerEvent(new General());
 		$this->registerEvent(new GrassBlock());
 		$this->registerEvent(new InWater());
 		$this->registerEvent(new Sapling());
-		$this->registerEvent(new SeaPickle());
 		# TODO: Azalea
 		# TODO: Flowering Azalea
 		# TODO: Fungus

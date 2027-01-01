@@ -17,13 +17,11 @@ class General implements Listener {
 		if (Main::isUseBoneMeal($event)) {
 			$generalCropTypeIds = [
 				BlockTypeIds::BEETROOTS,
-				BlockTypeIds::BROWN_MUSHROOM,
 				BlockTypeIds::CARROTS,
 				BlockTypeIds::COCOA_POD,
 				BlockTypeIds::MELON_STEM,
 				BlockTypeIds::POTATOES,
 				BlockTypeIds::PUMPKIN_STEM,
-				BlockTypeIds::RED_MUSHROOM,
 				BlockTypeIds::SUGARCANE,
 				BlockTypeIds::SWEET_BERRY_BUSH,
 				BlockTypeIds::TWISTING_VINES,
