@@ -48,7 +48,7 @@ jobs:
 
       - name: Build plugin PHAR with DevTools
         id: build
-        uses: AxolotlBucketLabs/DevTools@latest
+        uses: AxolotlBucketLabs/DevTools@950edd29601275212a9cca5b1f57d705c06b3dba # v4.3.0
         with:
           project: .
           output: build

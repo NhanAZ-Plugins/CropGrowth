@@ -46,7 +46,7 @@ The optional [test fixture](docs/BEHAVIOR-AUDIT.md#axolotl-pm-fixture) is for di
 
 The analysis uses level `max`, checks `src/`, and targets PHP 8.4. The locked Axolotl-PM dependency supplies the server API types. PHPStan stores its local cache in `.phpstan-cache/`.
 
-The [build workflow](.github/workflows/build.yml) installs locked Composer development dependencies, runs PHPStan level max, builds the PHAR with [DevTools](https://github.com/AxolotlBucketLabs/DevTools), and verifies its contents and digest. The workflow pins the Axolotl-PM source and uses DevTools `@latest`. Particle and sound behavior with a Bedrock client requires an in-game check.
+The [build workflow](.github/workflows/build.yml) installs locked Composer development dependencies, runs PHPStan level max, builds the PHAR with [DevTools](https://github.com/AxolotlBucketLabs/DevTools), and verifies its contents and digest. The workflow pins Axolotl-PM 5.53.1 and DevTools 4.3.0. Particle and sound behavior with a Bedrock client requires an in-game check.
 
 ## License and support
 

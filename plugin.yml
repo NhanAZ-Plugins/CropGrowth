@@ -1,6 +1,6 @@
 ---
 name: BoneMealEffects
-version: 4.0.0
+version: 4.0.1
 main: NhanAZ\BoneMealEffects\Main
 author: NhanAZ
 api: 5.9.0
