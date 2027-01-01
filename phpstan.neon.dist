@@ -1,3 +1,6 @@
 parameters:
     level: max
-    paths: [src]
+    phpVersion: 80100
+    tmpDir: .phpstan-cache
+    paths:
+        - src

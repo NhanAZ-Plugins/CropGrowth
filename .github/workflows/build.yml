@@ -40,7 +40,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins
 
       - name: Run PHPStan at maximum level
-        run: php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress
+        run: composer analyse
 
       - name: Lint PHP source
         shell: bash
