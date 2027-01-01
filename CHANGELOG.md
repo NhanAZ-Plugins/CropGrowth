@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 4.0.0 - 2027-01-01
 
-- Rename CropGrowth to BoneMealEffects, including the plugin namespace and PHAR.
-- When upgrading, remove the old CropGrowth plugin before installing BoneMealEffects.
+- Rename CropGrowth to BoneMealEffects, including the plugin namespace and PHAR. Remove the old CropGrowth plugin before installing BoneMealEffects.
+- Require PHP 8.4 and target Axolotl-PM 5.53.1 for development and build verification. The declared server API minimum remains 5.9.0.
+- Match the Bedrock bone meal level event and check growth conditions for crops, bamboo, vines, dripleaf and supported vegetation.
+- Add effects for small and tall flowers. Emit sapling effects on blocked growth attempts.
+- Document vanilla behavior, underwater approximations and remaining native server limitations. Add BDS and Axolotl-PM test fixtures and packet observations.
 
 ## 3.1.1
 
