@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: axolotl-pm/PocketMine-MP
-          ref: e881fc1bc1c401545baf6bd1f824e41ff3f57bd1
+          ref: 04cc0412351250f0b8c818d21b480fd5a4d0c577 # 5.53.1
           path: .devtools-dependencies/axolotl-pm
           persist-credentials: false
 

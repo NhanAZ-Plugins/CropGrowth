@@ -18,10 +18,10 @@ There are no commands, permissions or configuration options.
 
 ## Requirements and compatibility
 
-- Axolotl-PM with plugin API `5.9.0` or newer.
-- PHP 8.1 or newer in the Axolotl-PM 5 toolchain.
+- Axolotl-PM 5.53.1 is the current analysis and build target.
+- PHP 8.4 in the Axolotl-PM 5 toolchain.
 
-The source uses torchflower and pitcher crop block IDs that are absent from PocketMine-MP API 5.7.0 and present in 5.9.0. PHPStan level max passes against the 5.9.0 API and the pinned Axolotl-PM source in CI. The tested Axolotl-PM runtime is recorded in release evidence. This does not establish compatibility with every Axolotl-PM 5.x release.
+The plugin declares API `5.9.0` as its minimum. The current PHPStan and build checks use the pinned Axolotl-PM 5.53.1 source. Compatibility with other server versions requires separate testing.
 
 ## Installation
 
@@ -36,9 +36,9 @@ composer install --no-interaction --prefer-dist --no-scripts --no-plugins
 composer analyse
 ```
 
-The analysis uses level `max`, checks `src/`, and targets PHP 8.1. The locked Axolotl-PM dependency supplies the server API types. PHPStan stores its local cache in `.phpstan-cache/`.
+The analysis uses level `max`, checks `src/`, and targets PHP 8.4. The locked Axolotl-PM dependency supplies the server API types. PHPStan stores its local cache in `.phpstan-cache/`.
 
-The [build workflow](.github/workflows/build.yml) installs locked Composer development dependencies, runs PHPStan level max, builds the PHAR with [DevTools](https://github.com/AxolotlBucketLabs/DevTools), and verifies its contents and digest. The workflow pins its build tools and Axolotl-PM source. A clean server startup check verifies that the PHAR loads. Particle and sound behavior with a Bedrock client requires an in-game check.
+The [build workflow](.github/workflows/build.yml) installs locked Composer development dependencies, runs PHPStan level max, builds the PHAR with [DevTools](https://github.com/AxolotlBucketLabs/DevTools), and verifies its contents and digest. The workflow pins the Axolotl-PM source and uses DevTools `@latest`. Particle and sound behavior with a Bedrock client requires an in-game check.
 
 ## License and support
 
