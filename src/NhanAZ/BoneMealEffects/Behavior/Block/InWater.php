@@ -22,18 +22,12 @@ class InWater implements Listener {
 				BlockTypeIds::RED_SAND,
 				BlockTypeIds::SAND
 			];
-			foreach ($blocksForAquaticPlants as $blockForAquaticPlant) {
-				if ($block->getTypeId() === $blockForAquaticPlant) {
-					foreach (Main::aquaticPlantsTypeIds() as $aquaticPlantTypeId) {
-						if ($block->getSide(Facing::UP)->getTypeId() === $aquaticPlantTypeId) {
-							if (Main::isInWater($block->getSide(Facing::UP))) {
-								Main::onGrow($block);
-								break;
-							}
-						}
-					}
-				}
-				break;
+			if (!in_array($block->getTypeId(), $blocksForAquaticPlants, true)) {
+				return;
+			}
+			$above = $block->getSide(Facing::UP);
+			if (in_array($above->getTypeId(), Main::aquaticPlantsTypeIds(), true) && Main::isInWater($above)) {
+				Main::onGrow($block);
 			}
 		}
 	}
