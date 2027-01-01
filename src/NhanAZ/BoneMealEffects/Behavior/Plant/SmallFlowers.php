@@ -33,6 +33,15 @@ final class SmallFlowers implements Listener {
 		$x = $position->getFloorX();
 		$y = $position->getFloorY();
 		$z = $position->getFloorZ();
+		// Adjacent grass is common on flat terrain. Keep the full search as a fallback.
+		foreach ([[0, -1], [1, 0], [0, 1], [-1, 0]] as [$dx, $dz]) {
+			if ($world->isInWorld($x + $dx, $y, $z + $dz) &&
+				$world->getBlockAt($x + $dx, $y - 1, $z + $dz, true, false)->getTypeId() === BlockTypeIds::GRASS &&
+				$world->getBlockAt($x + $dx, $y, $z + $dz, true, false)->getTypeId() === BlockTypeIds::AIR) {
+				Main::onGrow($block);
+				return;
+			}
+		}
 		for ($dy = -1; $dy <= 3; ++$dy) {
 			for ($dx = -3; $dx <= 3; ++$dx) {
 				for ($dz = -3; $dz <= 3; ++$dz) {

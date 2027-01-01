@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Check adjacent grass first when evaluating small flower effects.
+
 ## 4.0.0 - 2027-01-01
 
 - Rename CropGrowth to BoneMealEffects, including the plugin namespace and PHAR. Remove the old CropGrowth plugin before installing BoneMealEffects.
