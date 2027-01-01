@@ -66,15 +66,30 @@ final class Fixture extends PluginBase implements Listener {
 				for ($y = 99; $y <= 115; ++$y) {
 					$world->setBlock(new Vector3($x, $y, $z), VanillaBlocks::AIR(), false);
 				}
+				$world->setBlock(new Vector3($x, 99, $z), VanillaBlocks::STONE(), false);
 			}
 		}
 		$support = match ($name) {
 			"WHEAT", "CARROTS", "POTATOES", "BEETROOTS", "MELON_STEM", "PUMPKIN_STEM", "PITCHER_CROP", "TORCHFLOWER_CROP" => VanillaBlocks::FARMLAND(),
+			"SUGARCANE" => VanillaBlocks::SAND(),
+			"SMALL_DRIPLEAF", "BIG_DRIPLEAF_HEAD", "BIG_DRIPLEAF_STEM" => VanillaBlocks::CLAY(),
+			"TWISTING_VINES" => VanillaBlocks::NETHERRACK(),
+			"WEEPING_VINES" => VanillaBlocks::AIR(),
 			"CRIMSON_FUNGUS" => VanillaBlocks::CRIMSON_NYLIUM(),
 			"WARPED_FUNGUS" => VanillaBlocks::WARPED_NYLIUM(),
 			default => VanillaBlocks::DIRT()
 		};
 		$world->setBlock($target->down(), $support, false);
+		if ($name === "COCOA_POD") {
+			$world->setBlock($target->south(), VanillaBlocks::JUNGLE_LOG(), false);
+		} elseif ($name === "SUGARCANE") {
+			$world->setBlock($target->down()->down(), VanillaBlocks::STONE(), false);
+			$world->setBlock($target->down()->west(), VanillaBlocks::WATER(), false);
+		} elseif ($name === "CAVE_VINES" || $name === "WEEPING_VINES") {
+			$world->setBlock($target->up(), VanillaBlocks::NETHERRACK(), false);
+		} elseif ($name === "BIG_DRIPLEAF_STEM") {
+			$world->setBlock($target->up(), VanillaBlocks::BIG_DRIPLEAF_HEAD(), false);
+		}
 		$block = VanillaBlocks::{$name}();
 		if ($mode === "mature" && $block instanceof Ageable) {
 			$block->setAge($block->getMaxAge());
@@ -87,6 +102,9 @@ final class Fixture extends PluginBase implements Listener {
 			$block->setFaces([Facing::DOWN]);
 		}
 		$world->setBlock($target, $block, false);
+		if ($name === "SMALL_DRIPLEAF") {
+			$world->setBlock($target->up(), (clone $block)->setTop(true), false);
+		}
 		if ($mode === "blocked") {
 			$world->setBlock($target->up(), VanillaBlocks::STONE(), false);
 		} elseif ($mode === "water") {
@@ -96,7 +114,7 @@ final class Fixture extends PluginBase implements Listener {
 		} elseif ($mode === "nylium") {
 			$world->setBlock($target->add(1, 0, 0), VanillaBlocks::CRIMSON_NYLIUM(), false);
 		}
-		$player->teleport($target->add(0.5, 1, 0.5));
+		$player->teleport($target->add(0.5, 0, 2.5), 180, 30);
 		$player->getInventory()->setItem(0, VanillaItems::BONE_MEAL()->setCount(64));
 		$player->getInventory()->setHeldItemIndex(0);
 		$sender->sendMessage("Prepared " . $name . " " . $mode);
