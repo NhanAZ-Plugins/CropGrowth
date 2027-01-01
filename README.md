@@ -10,7 +10,11 @@ Play bone meal growth effects for supported plants on Axolotl-PM
 
 ## Behavior
 
-The plugin listens for right clicks with bone meal. It adds an effect for supported plants, including saplings, bamboo, flowers, cave vines, sea pickles, torchflowers and pitcher crops. It also handles some adjacent block and water cases. The server remains responsible for the actual growth and item use.
+The plugin adds the Bedrock bone meal sound and green particle event for supported Axolotl-PM interactions. Axolotl-PM remains responsible for growth, drops and item use. Sapling effects follow player-triggered structure growth. Some interactions use state checks before the server handles the block, so a later cancellation can still leave an effect.
+
+Underwater substrate effects are an approximation for shallow water. They do not add waterlogging or aquatic growth to Axolotl-PM. Direct sea pickle and unsupported flower interactions do not emit effects.
+
+The [behavior audit](docs/BEHAVIOR-AUDIT.md) lists individual blocks, observed packets, limitations and the roadmap for future server support.
 
 There are no commands, permissions or configuration options.
 
@@ -37,6 +41,8 @@ Install the locked development dependencies and run PHPStan locally.
 composer install --no-interaction --prefer-dist --no-scripts --no-plugins
 composer analyse
 ```
+
+The optional [test fixture](docs/BEHAVIOR-AUDIT.md#axolotl-pm-fixture) is for disposable worlds only. It is excluded from the production plugin.
 
 The analysis uses level `max`, checks `src/`, and targets PHP 8.4. The locked Axolotl-PM dependency supplies the server API types. PHPStan stores its local cache in `.phpstan-cache/`.
 
