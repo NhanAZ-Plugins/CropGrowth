@@ -78,8 +78,13 @@ class General implements Listener {
 			return $bottom->hasSameTypeId($block) && ($above->hasSameTypeId($block) || $above->getTypeId() === BlockTypeIds::AIR);
 		}
 		if ($block->getTypeId() === BlockTypeIds::SUGARCANE) {
-			while ($block->getSide(Facing::DOWN)->hasSameTypeId($block)) {
-				$block = $block->getSide(Facing::DOWN);
+			// Three connected blocks already prevent the next growth step.
+			$below = $block->getSide(Facing::DOWN);
+			if ($below->hasSameTypeId($block)) {
+				if ($below->getSide(Facing::DOWN)->hasSameTypeId($below)) {
+					return false;
+				}
+				$block = $below;
 			}
 			$first = $block->getSide(Facing::UP);
 			return $first->getTypeId() === BlockTypeIds::AIR ||

@@ -4,6 +4,7 @@
 
 - Check adjacent grass first when evaluating small flower effects.
 - Stop scanning bamboo columns once they reach their growth limit.
+- Limit sugar cane column checks to the blocks needed to determine growth eligibility.
 
 ## 4.0.0 - 2027-01-01
 
