@@ -18,9 +18,10 @@ use function gmp_xor;
 
 class Bamboo implements Listener {
 
+	/** @priority MONITOR */
 	public function onPlayerInteract(PlayerInteractEvent $event) : void {
 		$block = $event->getBlock();
-		if (Main::isUseBoneMeal($event->getItem(), $event->getAction())) {
+		if (Main::isUseBoneMeal($event)) {
 			if ($block->getTypeId() === BlockTypeIds::BAMBOO_SAPLING) {
 				if ($block->getSide(Facing::UP)->getTypeId() === BlockTypeIds::AIR) {
 					Main::onGrow($block);

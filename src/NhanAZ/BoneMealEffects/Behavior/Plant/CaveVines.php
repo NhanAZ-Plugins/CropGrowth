@@ -11,9 +11,10 @@ use pocketmine\event\player\PlayerInteractEvent;
 
 class CaveVines implements Listener {
 
+	/** @priority MONITOR */
 	public function onPlayerInteract(PlayerInteractEvent $event) : void {
 		$block = $event->getBlock();
-		if (Main::isUseBoneMeal($event->getItem(), $event->getAction())) {
+		if (Main::isUseBoneMeal($event)) {
 			if ($block instanceof PMCaveVines) {
 				if (!$block->hasBerries()) {
 					Main::onGrow($block);

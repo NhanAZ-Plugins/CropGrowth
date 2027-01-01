@@ -13,9 +13,10 @@ use pocketmine\math\Facing;
 
 class SeaPickle implements Listener {
 
+	/** @priority MONITOR */
 	public function onPlayerInteract(PlayerInteractEvent $event) : void {
 		$block = $event->getBlock();
-		if (Main::isUseBoneMeal($event->getItem(), $event->getAction())) {
+		if (Main::isUseBoneMeal($event)) {
 			if ($block->getTypeId() === BlockTypeIds::SEA_PICKLE) {
 				$blockSideDown = $block->getSide(Facing::DOWN);
 				if ($blockSideDown instanceof CoralBlock) {

@@ -19,7 +19,6 @@ use pocketmine\block\Block;
 use pocketmine\block\BlockTypeIds;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerInteractEvent;
-use pocketmine\item\Item;
 use pocketmine\item\VanillaItems;
 use pocketmine\plugin\PluginBase;
 
@@ -35,8 +34,10 @@ class Main extends PluginBase {
 		$world->addParticle(Math::center($blockPos), new BoneMealEffectParticle());
 	}
 
-	public static function isUseBoneMeal(Item $item, int $action) : bool {
-		return $item->equals(VanillaItems::BONE_MEAL()) && $action === PlayerInteractEvent::RIGHT_CLICK_BLOCK;
+	public static function isUseBoneMeal(PlayerInteractEvent $event) : bool {
+		return !$event->isCancelled() && $event->useBlock() &&
+			$event->getAction() === PlayerInteractEvent::RIGHT_CLICK_BLOCK &&
+			$event->getItem()->equals(VanillaItems::BONE_MEAL());
 	}
 
 	public static function isInWater(Block $block) : bool {

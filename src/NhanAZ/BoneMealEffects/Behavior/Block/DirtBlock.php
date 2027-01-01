@@ -14,9 +14,10 @@ use pocketmine\math\Facing;
 
 class DirtBlock implements Listener {
 
+	/** @priority MONITOR */
 	public function onPlayerInteract(PlayerInteractEvent $event) : void {
 		$block = $event->getBlock();
-		if (Main::isUseBoneMeal($event->getItem(), $event->getAction())) {
+		if (Main::isUseBoneMeal($event)) {
 			if ($block instanceof Dirt) {
 				if ($block->getDirtType()->equals(DirtType::NORMAL()) || $block->getDirtType()->equals(DirtType::COARSE())) {
 					foreach (Main::aquaticPlantsTypeIds() as $aquaticPlantTypeId) {

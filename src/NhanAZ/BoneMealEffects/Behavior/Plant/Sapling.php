@@ -11,9 +11,10 @@ use pocketmine\event\player\PlayerInteractEvent;
 
 class Sapling implements Listener {
 
+	/** @priority MONITOR */
 	public function onPlayerInteract(PlayerInteractEvent $event) : void {
 		$block = $event->getBlock();
-		if (Main::isUseBoneMeal($event->getItem(), $event->getAction())) {
+		if (Main::isUseBoneMeal($event)) {
 			$saplingsTypeIds = [
 				BlockTypeIds::ACACIA_SAPLING,
 				BlockTypeIds::BIRCH_SAPLING,

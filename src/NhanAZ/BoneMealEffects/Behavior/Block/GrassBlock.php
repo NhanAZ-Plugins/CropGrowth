@@ -12,9 +12,10 @@ use pocketmine\math\Facing;
 
 class GrassBlock implements Listener {
 
+	/** @priority MONITOR */
 	public function onPlayerInteract(PlayerInteractEvent $event) : void {
 		$block = $event->getBlock();
-		if (Main::isUseBoneMeal($event->getItem(), $event->getAction())) {
+		if (Main::isUseBoneMeal($event)) {
 			if ($block->getTypeId() === BlockTypeIds::GRASS) {
 				if ($block->getSide(Facing::UP)->getTypeId() === BlockTypeIds::AIR) {
 					Main::onGrow($block);
