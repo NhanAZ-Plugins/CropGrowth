@@ -9,13 +9,14 @@ use pocketmine\block\Azalea;
 use pocketmine\block\Block;
 use pocketmine\block\BlockTypeIds;
 use pocketmine\block\GlowLichen;
-use pocketmine\block\Netherrack;
 use pocketmine\block\NetherFungus;
+use pocketmine\block\Netherrack;
 use pocketmine\block\Nylium;
 use pocketmine\block\TallGrass;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\math\Facing;
+use function count;
 
 class NativeVegetation implements Listener {
 

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace NhanAZ\BoneMealEffects\Behavior\Plant;
 
 use NhanAZ\BoneMealEffects\Main;
+use pocketmine\block\BigDripleafHead;
 use pocketmine\block\Block;
 use pocketmine\block\BlockTypeIds;
-use pocketmine\block\BigDripleafHead;
 use pocketmine\block\DoublePitcherCrop;
 use pocketmine\block\NetherVines;
 use pocketmine\block\PitcherCrop;
@@ -16,6 +16,7 @@ use pocketmine\block\utils\Ageable;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\math\Facing;
+use function in_array;
 
 class General implements Listener {
 

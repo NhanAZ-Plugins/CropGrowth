@@ -9,6 +9,7 @@ use pocketmine\block\BlockTypeIds;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerInteractEvent;
 use pocketmine\math\Facing;
+use function in_array;
 
 class InWater implements Listener {
 
