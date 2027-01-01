@@ -4,7 +4,7 @@ Play bone meal growth effects for supported plants on Axolotl-PM
 
 [![CI](https://github.com/NhanAZ-Plugins/CropGrowth/actions/workflows/build.yml/badge.svg)](https://github.com/NhanAZ-Plugins/CropGrowth/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/NhanAZ-Plugins/CropGrowth)](https://github.com/NhanAZ-Plugins/CropGrowth/releases/latest)
-[![License](https://img.shields.io/github/license/NhanAZ-Plugins/CropGrowth)](https://github.com/NhanAZ-Plugins/CropGrowth/blob/master/LICENSE)
+[![License](https://img.shields.io/github/license/NhanAZ-Plugins/CropGrowth)](https://github.com/NhanAZ-Plugins/CropGrowth/blob/main/LICENSE)
 [![Discord](https://img.shields.io/discord/986553214889517088?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/j2X83ujT6c)
 
 
