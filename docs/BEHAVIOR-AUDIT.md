@@ -6,7 +6,7 @@ This audit targets Axolotl-PM 5.53.1, PHP 8.4 and the locked server source in [c
 
 The plugin adds a visual and sound event. Axolotl-PM owns growth, drops and item consumption. The plugin does not implement missing block mechanics. Underwater substrate effects are an explicit approximation retained for shallow-water cases. They can appear even when Axolotl-PM does not grow an aquatic plant or consume bone meal.
 
-The [BDS audit](BDS-AUDIT.md) records 102 baseline GameTest fixtures and decoded Suite packets. The [small-flower audit](SMALL-FLOWERS.md) adds 24 fixture variants and repeated trials. The [Axolotl-PM observations](../tests/bds-gametest/axolotl-observations.json) record 60 Survival interactions with the patched local Golem. The [tall-flower follow-up](../tests/bds-gametest/tall-flower-observations.json) adds eight half-specific tests and a control. The small-flower follow-up adds 12 grass-patch interactions and a control. The protocol observer received event 2005 at the target where recorded. No graphical client rendering or audio playback was observed.
+The [vanilla audit](VANILLA-BONE-MEAL.md) compares the wiki and algorithms and records additional trials. The [BDS audit](BDS-AUDIT.md) records 102 baseline GameTest fixtures and decoded Suite packets. The [small-flower audit](SMALL-FLOWERS.md) adds 24 fixture variants and repeated trials. The [Axolotl-PM observations](../tests/bds-gametest/axolotl-observations.json) record 60 Survival interactions with the patched local Golem. The [tall-flower follow-up](../tests/bds-gametest/tall-flower-observations.json) adds eight half-specific tests and a control. The small-flower follow-up adds 12 grass-patch interactions and a control. The protocol observer received event 2005 at the target where recorded. No graphical client rendering or audio playback was observed.
 
 ## Reading the checklist
 
@@ -55,11 +55,11 @@ Install the fixture and the plugin on the test server. As an operator, run `bmea
 | Double pitcher crop | P | Native handler advances age or forms a double plant when space permits. Effect checks age and space where applicable. |
 | Pitcher plant | S | No direct bone meal handler. No effect. |
 | Torchflower | S | No direct bone meal handler. No effect. |
-| Oak sapling | P | TreeFactory supports this type. Effect follows a player StructureGrowEvent. |
-| Birch sapling | P | TreeFactory supports this type. Effect follows a player StructureGrowEvent. |
-| Acacia sapling | P | TreeFactory supports this type. Effect follows a player StructureGrowEvent. |
-| Spruce sapling | P | TreeFactory supports this type. Effect follows a player StructureGrowEvent. |
-| Jungle sapling | P | TreeFactory supports this type. Effect follows a player StructureGrowEvent. |
+| Oak sapling | P | TreeFactory supports this type. Effect follows bone meal interaction, including blocked attempts. |
+| Birch sapling | P | TreeFactory supports this type. Effect follows bone meal interaction. |
+| Acacia sapling | P | TreeFactory supports this type. Effect follows bone meal interaction. |
+| Spruce sapling | P | TreeFactory supports this type. Effect follows bone meal interaction. |
+| Jungle sapling | P | TreeFactory supports this type. Effect follows bone meal interaction. |
 | Dark oak sapling | N | TreeFactory has no dark oak implementation. No player growth event and no effect. |
 | Cherry sapling | S | No corresponding native growth handler found in the pinned source. No effect. |
 | Mangrove propagule | S | No corresponding native growth handler found in the pinned source. No effect. |
@@ -150,7 +150,7 @@ Install the fixture and the plugin on the test server. As an operator, run `bmea
 
 ## Limitations and roadmap
 
-- Effects are sent after the interaction reaches monitor priority and before most native block handlers run. Another plugin may cancel a later growth event. Saplings use the player structure-growth event and avoid emitting for failed or cancelled growth.
+- Effects are sent after the interaction reaches monitor priority and before native block handlers run. Another plugin may cancel a later growth event. Supported saplings emit on interaction, including blocked growth attempts.
 - Randomly growing azalea and fungi can consume bone meal without creating a structure. The effect represents the attempted use. The BDS nylium samples vary. See the [measured repeats](BDS-AUDIT.md#results-that-affect-the-plugin) for the observed counts.
 - Some native handlers return success or consume an item without a block-growth event. The plugin uses state checks for these cases. It does not reproduce native growth or simulate random outcomes.
 - Waterlogged blocks and biome-specific aquatic placement are not modeled. The adjacency check can miss isolated water and can accept a target beside water. Remove or tighten the approximation after native waterlogging and aquatic growth support can be tested.

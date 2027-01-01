@@ -130,6 +130,31 @@ const cases = [
  ["weepingvines","weeping_vines","air",false,"hang45"]
 ];
 
+// Repeated and conditional probes for the vanilla behavior audit.
+for (let i=0;i<12;i++) cases.push(["beetrepeat"+i,"beetroot|beetroots","farmland"]);
+for (let i=0;i<8;i++) {
+ cases.push(["redmrepeat"+i,"red_mushroom","mycelium"]);
+ cases.push(["brownmrepeat"+i,"brown_mushroom","mycelium"]);
+}
+for (let i=0;i<3;i++) {
+ cases.push(["openeyeblossompatch"+i,"open_eyeblossom","grass_block",false,"flowerpatch"]);
+ cases.push(["closedeyeblossompatch"+i,"closed_eyeblossom","grass_block",false,"flowerpatch"]);
+}
+cases.push(
+ ["crimsonwrong","crimson_fungus","dirt"],
+ ["warpedwrong","warped_fungus","dirt"],
+ ["oakblocked","oak_sapling|sapling","dirt",false,"blocked"],
+ ["caneheight2","reeds","sand",false,"cane2"],
+ ["caneheight3","reeds","sand",false,"cane3"],
+ ["claywater2","clay","stone",true,"water2"],
+ ["sandwater2","sand","stone",true,"water2"],
+ ["redsandwater2","red_sand","stone",true,"water2"],
+ ["gravelwater2","gravel","stone",true,"water2"],
+ ["dirtwater2","dirt","stone",true,"water2"],
+ ["coarsewater2","coarse_dirt","stone",true,"water2"],
+ ["stonewater2","stone","stone",true,"water2"]
+);
+
 function resolveId(list) {
  for (const id of list.split("|")) {
   try { return BlockPermutation.resolve("minecraft:"+id); } catch {}
@@ -160,12 +185,12 @@ function reg([name,id,support,solid=false,special=""]) {
    put(3,1,3,support);
    if(solid && special!=="sideblocked") put(3,2,4,"stone");
    if(special==="log") put(4,2,3,"jungle_log");
-   if(special==="cane") put(4,1,3,"water");
+   if(["cane","cane2","cane3"].includes(special)) put(4,1,3,"water");
    if(special==="hangthin" || special==="hang45") put(3,3,3,"netherrack");
    if(special==="sideblocked") put(3,3,3,"stone");
    if(special==="blocked") put(3,3,3,"stone");
    if(special==="nylium") put(4,2,3,"crimson_nylium");
-   if(special==="water") {put(3,3,3,"water");put(4,3,3,"water");put(2,3,3,"water");}
+   if(special==="water" || special==="water2") {put(3,3,3,"water");put(4,3,3,"water");put(2,3,3,"water");}
    const p=pos(3,special==="upperflower"?3:2,3), b=dim.getBlock(p);
    if(special==="upperflower") {
     const bottom=dim.getBlock(pos(3,2,3));
@@ -175,7 +200,10 @@ function reg([name,id,support,solid=false,special=""]) {
    if(special==="small") {let st=b.permutation.getAllStates(); if("upper_block_bit" in st) {b.setPermutation(b.permutation.withState("upper_block_bit",false)); dim.getBlock(pos(3,3,3)).setPermutation(b.permutation.withState("upper_block_bit",true));}}
    if(special==="petalsmax" && "growth" in b.permutation.getAllStates()) b.setPermutation(b.permutation.withState("growth",3));
    if(special==="beetmax") b.setPermutation(b.permutation.withState("growth",7));
-   if(special==="water") {put(3,3,3,"water");put(4,3,3,"water");put(2,3,3,"water");}
+   if(special==="water" || special==="water2") {put(3,3,3,"water");put(4,3,3,"water");put(2,3,3,"water");}
+   if(special==="water2") {put(3,4,3,"water");put(4,4,3,"water");put(2,4,3,"water");}
+   if(special==="cane2" || special==="cane3") put(3,3,3,"reeds");
+   if(special==="cane3") put(3,4,3,"reeds");
    if(special==="aquatic") {try {b.setWaterlogged(true);} catch {} put(4,2,3,"water");put(2,2,3,"water");put(3,3,3,"water");}
    if(special==="mature") {
     const st=b.permutation.getAllStates();

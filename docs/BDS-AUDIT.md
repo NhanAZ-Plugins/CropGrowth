@@ -18,7 +18,7 @@ The 102 rows represent individual fixtures and state variants, each sampled once
 | Moss and pale moss | Both tested blocks consumed one item and sent 2005. | No matching fertilizer handler exists in the pinned source. The plugin leaves them disabled. |
 | Short grass and fern | Both changed into double plants and sent 2005. The GameTest inventory remained at 64 in these samples. | Both produced 2005 and consumed one item in the Survival fixture. |
 | Rooted dirt | With air below, the sample consumed one item and sent 2005. | The fixture received 2005 and retained 64 items. The pinned native handler places roots but returns false after the placement. This needs an upstream fix and a retest. |
-| Underwater substrates | Clay, sand, red sand and gravel sent 2005 in the tested water setup. Normal dirt and coarse dirt did not. | The plugin emits an approximation for supported substrates. The tested underwater dirt also emitted 2005, a known false positive. Native aquatic growth and consumption remain absent. |
+| Underwater substrates | Single-water-layer samples varied. Two-layer follow-up samples also produced events on normal and coarse dirt. | The plugin emits an approximation for supported substrates. Its shallow-water check can emit where BDS did not. Native aquatic growth and consumption remain absent. See the [vanilla audit](VANILLA-BONE-MEAL.md). |
 | Nylium | Crimson produced 2005 in 7 of 12 repeated trials and warped in 12 of 12. | The native handler consumes on an open top. The plugin follows that use, including attempts that yield no vegetation. |
 | Dark oak | A single sapling produced no event or consumption in 12 trials. | The pinned tree factory lacks dark oak support. The plugin does not emit an effect. A 2×2 group remains untested. |
 

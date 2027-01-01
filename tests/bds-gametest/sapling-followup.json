@@ -1,0 +1,20 @@
+[
+  {
+    "case": "oak_blocked",
+    "server": "Axolotl-PM 5.53.1",
+    "levelEvent2005": true,
+    "eventData": 0,
+    "matchingEventCount": 1,
+    "structureEvent": false,
+    "remaining": 64
+  },
+  {
+    "case": "oak_normal",
+    "server": "Axolotl-PM 5.53.1",
+    "levelEvent2005": true,
+    "eventData": 0,
+    "matchingEventCount": 1,
+    "structureEvent": true,
+    "remaining": null
+  }
+]

@@ -1,0 +1,284 @@
+[
+  {
+    "case": "beetrepeat0",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat1",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat2",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat3",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat4",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat5",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat6",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat7",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat8",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat9",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat10",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "beetrepeat11",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "redmrepeat0",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "brownmrepeat0",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "redmrepeat1",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "brownmrepeat1",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "redmrepeat2",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "brownmrepeat2",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "redmrepeat3",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "brownmrepeat3",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "redmrepeat4",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "brownmrepeat4",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "redmrepeat5",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "brownmrepeat5",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "redmrepeat6",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "brownmrepeat6",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "redmrepeat7",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "brownmrepeat7",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "crimsonwrong",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "warpedwrong",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "oakblocked",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "caneheight2",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "caneheight3",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "claywater2",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "sandwater2",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "redsandwater2",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "gravelwater2",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "dirtwater2",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "coarsewater2",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0
+  },
+  {
+    "case": "stonewater2",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "eventData": null
+  },
+  {
+    "case": "openeyeblossompatch0",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0,
+    "nearbyFlowerCount": 1
+  },
+  {
+    "case": "closedeyeblossompatch0",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0,
+    "nearbyFlowerCount": 5
+  },
+  {
+    "case": "openeyeblossompatch1",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0,
+    "nearbyFlowerCount": 4
+  },
+  {
+    "case": "closedeyeblossompatch1",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0,
+    "nearbyFlowerCount": 4
+  },
+  {
+    "case": "openeyeblossompatch2",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0,
+    "nearbyFlowerCount": 4
+  },
+  {
+    "case": "closedeyeblossompatch2",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "eventData": 0,
+    "nearbyFlowerCount": 6
+  }
+]
