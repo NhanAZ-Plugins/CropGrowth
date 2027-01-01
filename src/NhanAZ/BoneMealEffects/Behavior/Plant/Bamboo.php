@@ -23,7 +23,7 @@ class Bamboo implements Listener {
 		$block = $event->getBlock();
 		if (Main::isUseBoneMeal($event)) {
 			if ($block->getTypeId() === BlockTypeIds::BAMBOO_SAPLING) {
-				if ($block->getSide(Facing::UP)->getTypeId() === BlockTypeIds::AIR) {
+				if ($block->getSide(Facing::UP)->canBeReplaced()) {
 					Main::onGrow($block);
 					return;
 				}
@@ -42,7 +42,7 @@ class Bamboo implements Listener {
 			return false;
 		}
 		$block = $block->getSide(Facing::UP);
-		if ($block->getTypeId() === BlockTypeIds::AIR) {
+		if ($block->canBeReplaced()) {
 			return true;
 		}
 		return false;
