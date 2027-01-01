@@ -1,0 +1,786 @@
+[
+  {
+    "case": "wheat",
+    "before": "minecraft:wheat{\"growth\":0}",
+    "after": "minecraft:wheat{\"growth\":2}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "carrots",
+    "before": "minecraft:carrots{\"growth\":0}",
+    "after": "minecraft:carrots{\"growth\":3}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "potatoes",
+    "before": "minecraft:potatoes{\"growth\":0}",
+    "after": "minecraft:potatoes{\"growth\":4}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "beetroot",
+    "before": "minecraft:beetroot{\"growth\":0}",
+    "after": "minecraft:beetroot{\"growth\":2}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "melonstem",
+    "before": "minecraft:melon_stem{\"facing_direction\":0,\"growth\":0}",
+    "after": "minecraft:melon_stem{\"facing_direction\":0,\"growth\":4}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "pumpkinstem",
+    "before": "minecraft:pumpkin_stem{\"facing_direction\":0,\"growth\":0}",
+    "after": "minecraft:pumpkin_stem{\"facing_direction\":0,\"growth\":2}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "cocoa",
+    "before": "minecraft:cocoa{\"age\":0,\"direction\":0}",
+    "after": "minecraft:cocoa{\"age\":1,\"direction\":0}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "berries",
+    "before": "minecraft:sweet_berry_bush{\"growth\":0}",
+    "after": "minecraft:sweet_berry_bush{\"growth\":1}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "bamboo",
+    "before": "minecraft:bamboo{\"bamboo_stalk_thickness\":\"thin\",\"age_bit\":false,\"bamboo_leaf_size\":\"no_leaves\"}",
+    "after": "minecraft:bamboo{\"bamboo_stalk_thickness\":\"thin\",\"age_bit\":false,\"bamboo_leaf_size\":\"no_leaves\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "bamboosapling",
+    "before": "minecraft:bamboo_sapling{\"age_bit\":false}",
+    "after": "minecraft:bamboo{\"bamboo_stalk_thickness\":\"thin\",\"age_bit\":false,\"bamboo_leaf_size\":\"no_leaves\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "cavevines",
+    "before": "minecraft:cave_vines{\"growing_plant_age\":23}",
+    "after": "minecraft:cave_vines_head_with_berries{\"growing_plant_age\":23}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "twistingvines",
+    "before": "minecraft:twisting_vines{\"twisting_vines_age\":6}",
+    "after": "minecraft:twisting_vines{\"twisting_vines_age\":6}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "pitchercrop",
+    "before": "minecraft:pitcher_crop{\"upper_block_bit\":false,\"growth\":0}",
+    "after": "minecraft:pitcher_crop{\"upper_block_bit\":false,\"growth\":1}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "oak",
+    "before": "minecraft:oak_sapling{\"age_bit\":false,\"sapling_type\":\"oak\"}",
+    "after": "minecraft:oak_sapling{\"age_bit\":false,\"sapling_type\":\"oak\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "birch",
+    "before": "minecraft:birch_sapling{\"age_bit\":false,\"sapling_type\":\"birch\"}",
+    "after": "minecraft:birch_sapling{\"age_bit\":true,\"sapling_type\":\"birch\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "acacia",
+    "before": "minecraft:acacia_sapling{\"age_bit\":false,\"sapling_type\":\"acacia\"}",
+    "after": "minecraft:acacia_sapling{\"age_bit\":false,\"sapling_type\":\"acacia\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "spruce",
+    "before": "minecraft:spruce_sapling{\"age_bit\":false,\"sapling_type\":\"spruce\"}",
+    "after": "minecraft:spruce_sapling{\"age_bit\":false,\"sapling_type\":\"spruce\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "jungle",
+    "before": "minecraft:jungle_sapling{\"age_bit\":false,\"sapling_type\":\"jungle\"}",
+    "after": "minecraft:jungle_sapling{\"age_bit\":false,\"sapling_type\":\"jungle\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "darkoak",
+    "before": "minecraft:dark_oak_sapling{\"age_bit\":false,\"sapling_type\":\"dark_oak\"}",
+    "after": "minecraft:dark_oak_sapling{\"age_bit\":false,\"sapling_type\":\"dark_oak\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "azalea",
+    "before": "minecraft:azalea{}",
+    "after": "minecraft:oak_log{\"old_log_type\":\"oak\",\"pillar_axis\":\"y\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "floweringazalea",
+    "before": "minecraft:flowering_azalea{}",
+    "after": "minecraft:oak_log{\"old_log_type\":\"oak\",\"pillar_axis\":\"y\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "redmushroom",
+    "before": "minecraft:red_mushroom{}",
+    "after": "minecraft:red_mushroom{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "brownmushroom",
+    "before": "minecraft:brown_mushroom{}",
+    "after": "minecraft:brown_mushroom{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "crimsonfungus",
+    "before": "minecraft:crimson_fungus{}",
+    "after": "minecraft:crimson_stem{\"pillar_axis\":\"y\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "warpedfungus",
+    "before": "minecraft:warped_fungus{}",
+    "after": "minecraft:warped_fungus{}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "allium",
+    "before": "minecraft:allium{\"flower_type\":\"allium\"}",
+    "after": "minecraft:allium{\"flower_type\":\"allium\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "azurebluet",
+    "before": "minecraft:azure_bluet{\"flower_type\":\"houstonia\"}",
+    "after": "minecraft:azure_bluet{\"flower_type\":\"houstonia\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "blueorchid",
+    "before": "minecraft:blue_orchid{\"flower_type\":\"orchid\"}",
+    "after": "minecraft:blue_orchid{\"flower_type\":\"orchid\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "cornflower",
+    "before": "minecraft:cornflower{\"flower_type\":\"cornflower\"}",
+    "after": "minecraft:cornflower{\"flower_type\":\"cornflower\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "dandelion",
+    "before": "minecraft:dandelion{}",
+    "after": "minecraft:dandelion{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "lilyofthevalley",
+    "before": "minecraft:lily_of_the_valley{\"flower_type\":\"lily_of_the_valley\"}",
+    "after": "minecraft:lily_of_the_valley{\"flower_type\":\"lily_of_the_valley\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "orangetulip",
+    "before": "minecraft:orange_tulip{\"flower_type\":\"tulip_orange\"}",
+    "after": "minecraft:orange_tulip{\"flower_type\":\"tulip_orange\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "oxeyedaisy",
+    "before": "minecraft:oxeye_daisy{\"flower_type\":\"oxeye\"}",
+    "after": "minecraft:oxeye_daisy{\"flower_type\":\"oxeye\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "pinktulip",
+    "before": "minecraft:pink_tulip{\"flower_type\":\"tulip_pink\"}",
+    "after": "minecraft:pink_tulip{\"flower_type\":\"tulip_pink\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "poppy",
+    "before": "minecraft:poppy{\"flower_type\":\"poppy\"}",
+    "after": "minecraft:poppy{\"flower_type\":\"poppy\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "redtulip",
+    "before": "minecraft:red_tulip{\"flower_type\":\"tulip_red\"}",
+    "after": "minecraft:red_tulip{\"flower_type\":\"tulip_red\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "whitetulip",
+    "before": "minecraft:white_tulip{\"flower_type\":\"tulip_white\"}",
+    "after": "minecraft:white_tulip{\"flower_type\":\"tulip_white\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "lilac",
+    "before": "minecraft:lilac{\"double_plant_type\":\"syringa\",\"upper_block_bit\":false}",
+    "after": "minecraft:lilac{\"double_plant_type\":\"syringa\",\"upper_block_bit\":false}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 1
+  },
+  {
+    "case": "peony",
+    "before": "minecraft:peony{\"double_plant_type\":\"paeonia\",\"upper_block_bit\":false}",
+    "after": "minecraft:peony{\"double_plant_type\":\"paeonia\",\"upper_block_bit\":false}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 1
+  },
+  {
+    "case": "rosebush",
+    "before": "minecraft:rose_bush{\"double_plant_type\":\"rose\",\"upper_block_bit\":false}",
+    "after": "minecraft:rose_bush{\"double_plant_type\":\"rose\",\"upper_block_bit\":false}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 1
+  },
+  {
+    "case": "sunflower",
+    "before": "minecraft:sunflower{\"double_plant_type\":\"sunflower\",\"upper_block_bit\":false}",
+    "after": "minecraft:sunflower{\"double_plant_type\":\"sunflower\",\"upper_block_bit\":false}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 1
+  },
+  {
+    "case": "pinkpetals",
+    "before": "minecraft:pink_petals{\"direction\":0,\"growth\":0,\"minecraft:cardinal_direction\":\"south\"}",
+    "after": "minecraft:pink_petals{\"direction\":0,\"growth\":1,\"minecraft:cardinal_direction\":\"south\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "shortgrass",
+    "before": "minecraft:short_grass{\"tall_grass_type\":\"default\"}",
+    "after": "minecraft:tall_grass{\"double_plant_type\":\"grass\",\"upper_block_bit\":false}",
+    "remaining": 64,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "fern",
+    "before": "minecraft:fern{\"tall_grass_type\":\"fern\"}",
+    "after": "minecraft:large_fern{\"double_plant_type\":\"fern\",\"upper_block_bit\":false}",
+    "remaining": 64,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "bigdripleaf",
+    "before": "minecraft:big_dripleaf{\"direction\":0,\"big_dripleaf_tilt\":\"none\",\"minecraft:cardinal_direction\":\"south\",\"big_dripleaf_head\":true}",
+    "after": "minecraft:big_dripleaf{\"direction\":0,\"big_dripleaf_tilt\":\"none\",\"minecraft:cardinal_direction\":\"south\",\"big_dripleaf_head\":false}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "glowlichen",
+    "before": "minecraft:glow_lichen{\"multi_face_direction_bits\":1}",
+    "after": "minecraft:glow_lichen{\"multi_face_direction_bits\":1}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "grassblock",
+    "before": "minecraft:grass_block{}",
+    "after": "minecraft:grass_block{}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "dirt",
+    "before": "minecraft:dirt{\"dirt_type\":\"normal\"}",
+    "after": "minecraft:dirt{\"dirt_type\":\"normal\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "crimsonnylium",
+    "before": "minecraft:crimson_nylium{}",
+    "after": "minecraft:crimson_nylium{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "warpednylium",
+    "before": "minecraft:warped_nylium{}",
+    "after": "minecraft:warped_nylium{}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "netherrack",
+    "before": "minecraft:netherrack{}",
+    "after": "minecraft:crimson_nylium{}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "claywater",
+    "before": "minecraft:clay{}",
+    "after": "minecraft:clay{}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "sandwater",
+    "before": "minecraft:sand{\"sand_type\":\"normal\"}",
+    "after": "minecraft:sand{\"sand_type\":\"normal\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "redsandwater",
+    "before": "minecraft:red_sand{\"sand_type\":\"red\"}",
+    "after": "minecraft:red_sand{\"sand_type\":\"red\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "gravelwater",
+    "before": "minecraft:gravel{}",
+    "after": "minecraft:gravel{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "dirtwater",
+    "before": "minecraft:dirt{\"dirt_type\":\"normal\"}",
+    "after": "minecraft:dirt{\"dirt_type\":\"normal\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "moss",
+    "before": "minecraft:moss_block{}",
+    "after": "minecraft:moss_block{}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "netherwart",
+    "before": "minecraft:nether_wart{\"age\":0}",
+    "after": "minecraft:nether_wart{\"age\":0}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "rooteddirt",
+    "before": "minecraft:dirt_with_roots{}",
+    "after": "minecraft:dirt_with_roots{}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "torchflower",
+    "before": "minecraft:torchflower_crop{\"growth\":0}",
+    "after": "minecraft:torchflower_crop{\"growth\":1}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "seapickle",
+    "before": "minecraft:sea_pickle{\"dead_bit\":false,\"cluster_count\":0}",
+    "after": "minecraft:sea_pickle{\"dead_bit\":false,\"cluster_count\":3}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "coarsedirt",
+    "before": "minecraft:coarse_dirt{\"dirt_type\":\"coarse\"}",
+    "after": "minecraft:coarse_dirt{\"dirt_type\":\"coarse\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "wheatmature",
+    "before": "minecraft:wheat{\"growth\":7}",
+    "after": "minecraft:wheat{\"growth\":7}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "carrotsmature",
+    "before": "minecraft:carrots{\"growth\":7}",
+    "after": "minecraft:carrots{\"growth\":7}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "potatoesmature",
+    "before": "minecraft:potatoes{\"growth\":7}",
+    "after": "minecraft:potatoes{\"growth\":7}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "melonmature",
+    "before": "minecraft:melon_stem{\"facing_direction\":0,\"growth\":7}",
+    "after": "minecraft:melon_stem{\"facing_direction\":0,\"growth\":7}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "pumpkinmature",
+    "before": "minecraft:pumpkin_stem{\"facing_direction\":0,\"growth\":7}",
+    "after": "minecraft:pumpkin_stem{\"facing_direction\":0,\"growth\":7}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "berriesmature",
+    "before": "minecraft:sweet_berry_bush{\"growth\":3}",
+    "after": "minecraft:sweet_berry_bush{\"growth\":1}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 3
+  },
+  {
+    "case": "palemoss",
+    "before": "minecraft:pale_moss_block{}",
+    "after": "minecraft:pale_moss_block{}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "eyeblossom",
+    "before": "minecraft:open_eyeblossom{}",
+    "after": "minecraft:open_eyeblossom{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "hangingroots",
+    "before": "minecraft:hanging_roots{}",
+    "after": "minecraft:hanging_roots{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "crimsonroots",
+    "before": "minecraft:crimson_roots{}",
+    "after": "minecraft:crimson_roots{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "warpedroots",
+    "before": "minecraft:warped_roots{}",
+    "after": "minecraft:warped_roots{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "netherwartblock",
+    "before": "minecraft:nether_wart_block{}",
+    "after": "minecraft:nether_wart_block{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "warpedwartblock",
+    "before": "minecraft:warped_wart_block{}",
+    "after": "minecraft:warped_wart_block{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "chorusflower",
+    "before": "minecraft:chorus_flower{\"age\":0}",
+    "after": "minecraft:chorus_flower{\"age\":0}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "sugarcane",
+    "before": "minecraft:reeds{\"age\":0}",
+    "after": "minecraft:reeds{\"age\":0}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "cactus",
+    "before": "minecraft:cactus{\"age\":0}",
+    "after": "minecraft:cactus{\"age\":0}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "smalldripleaf",
+    "before": "minecraft:small_dripleaf_block{\"direction\":3,\"upper_block_bit\":false,\"minecraft:cardinal_direction\":\"east\"}",
+    "after": "minecraft:big_dripleaf{\"direction\":3,\"big_dripleaf_tilt\":\"none\",\"minecraft:cardinal_direction\":\"east\",\"big_dripleaf_head\":false}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "petalsmax",
+    "before": "minecraft:pink_petals{\"direction\":0,\"growth\":3,\"minecraft:cardinal_direction\":\"south\"}",
+    "after": "minecraft:pink_petals{\"direction\":0,\"growth\":3,\"minecraft:cardinal_direction\":\"south\"}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 1
+  },
+  {
+    "case": "beetrootmax",
+    "before": "minecraft:beetroot{\"growth\":7}",
+    "after": "minecraft:beetroot{\"growth\":7}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "netherrackdry",
+    "before": "minecraft:netherrack{}",
+    "after": "minecraft:netherrack{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "bambooblocked",
+    "before": "minecraft:bamboo{\"bamboo_stalk_thickness\":\"thin\",\"age_bit\":false,\"bamboo_leaf_size\":\"no_leaves\"}",
+    "after": "minecraft:bamboo{\"bamboo_stalk_thickness\":\"thin\",\"age_bit\":false,\"bamboo_leaf_size\":\"no_leaves\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "grassblocked",
+    "before": "minecraft:grass_block{}",
+    "after": "minecraft:grass_block{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "crimsonblocked",
+    "before": "minecraft:crimson_nylium{}",
+    "after": "minecraft:crimson_nylium{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "weepingvines",
+    "before": "minecraft:weeping_vines{\"weeping_vines_age\":15}",
+    "after": "minecraft:weeping_vines{\"weeping_vines_age\":15}",
+    "remaining": 63,
+    "levelEvent2005": true,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "coarsewater",
+    "before": "minecraft:coarse_dirt{\"dirt_type\":\"coarse\"}",
+    "after": "minecraft:coarse_dirt{\"dirt_type\":\"coarse\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "mudwater",
+    "before": "minecraft:mud{}",
+    "after": "minecraft:mud{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "podzolwater",
+    "before": "minecraft:podzol{}",
+    "after": "minecraft:podzol{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "myceliumwater",
+    "before": "minecraft:mycelium{}",
+    "after": "minecraft:mycelium{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "muddry",
+    "before": "minecraft:mud{}",
+    "after": "minecraft:mud{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "podzoldry",
+    "before": "minecraft:podzol{}",
+    "after": "minecraft:podzol{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "myceliumdry",
+    "before": "minecraft:mycelium{}",
+    "after": "minecraft:mycelium{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "sanddry",
+    "before": "minecraft:sand{\"sand_type\":\"normal\"}",
+    "after": "minecraft:sand{\"sand_type\":\"normal\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "redsanddry",
+    "before": "minecraft:red_sand{\"sand_type\":\"red\"}",
+    "after": "minecraft:red_sand{\"sand_type\":\"red\"}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "graveldry",
+    "before": "minecraft:gravel{}",
+    "after": "minecraft:gravel{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "claydry",
+    "before": "minecraft:clay{}",
+    "after": "minecraft:clay{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  },
+  {
+    "case": "warpedblocked",
+    "before": "minecraft:warped_nylium{}",
+    "after": "minecraft:warped_nylium{}",
+    "remaining": 64,
+    "levelEvent2005": false,
+    "itemEntityDelta": 0
+  }
+]

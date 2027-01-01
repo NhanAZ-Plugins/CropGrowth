@@ -1,0 +1,482 @@
+[
+  {
+    "case": "WHEAT",
+    "mode": "normal",
+    "blockAfter": "Wheat Block",
+    "stateAfter": "21575556",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "CARROTS",
+    "mode": "normal",
+    "blockAfter": "Carrot Block",
+    "stateAfter": "20622758",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "POTATOES",
+    "mode": "normal",
+    "blockAfter": "Potato Block",
+    "stateAfter": "21312970",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "BEETROOTS",
+    "mode": "normal",
+    "blockAfter": "Beetroot Block",
+    "stateAfter": "20549331",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "COCOA_POD",
+    "mode": "normal",
+    "blockAfter": "Cocoa Block",
+    "stateAfter": "20655030",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "MELON_STEM",
+    "mode": "normal",
+    "blockAfter": "Melon Stem",
+    "stateAfter": "21190944",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "PUMPKIN_STEM",
+    "mode": "normal",
+    "blockAfter": "Pumpkin Stem",
+    "stateAfter": "21334000",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "SWEET_BERRY_BUSH",
+    "mode": "normal",
+    "blockAfter": "Sweet Berry Bush",
+    "stateAfter": "21545765",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "SUGARCANE",
+    "mode": "normal",
+    "blockAfter": "Sugarcane",
+    "stateAfter": "21542657",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "BAMBOO",
+    "mode": "normal",
+    "blockAfter": "Bamboo",
+    "stateAfter": "20531783",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "BAMBOO_SAPLING",
+    "mode": "normal",
+    "blockAfter": "Bamboo",
+    "stateAfter": "20531783",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "CAVE_VINES",
+    "mode": "normal",
+    "blockAfter": "Cave Vines",
+    "stateAfter": "21892300",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "TWISTING_VINES",
+    "mode": "normal",
+    "blockAfter": "Twisting Vines",
+    "stateAfter": "21873673",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "WEEPING_VINES",
+    "mode": "normal",
+    "blockAfter": "Weeping Vines",
+    "stateAfter": "21875078",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "TORCHFLOWER_CROP",
+    "mode": "normal",
+    "blockAfter": "Torchflower Crop",
+    "stateAfter": "21943797",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "PITCHER_CROP",
+    "mode": "normal",
+    "blockAfter": "Pitcher Crop",
+    "stateAfter": "21947998",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "DOUBLE_PITCHER_CROP",
+    "mode": "normal",
+    "blockAfter": "Double Pitcher Crop",
+    "stateAfter": "21950067",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "PINK_PETALS",
+    "mode": "normal",
+    "blockAfter": "Pink Petals",
+    "stateAfter": "21933471",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "OAK_SAPLING",
+    "mode": "normal",
+    "blockAfter": "Oak Log",
+    "stateAfter": "21253352",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "BIRCH_SAPLING",
+    "mode": "normal",
+    "blockAfter": "Birch Log",
+    "stateAfter": "20563648",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "ACACIA_SAPLING",
+    "mode": "normal",
+    "blockAfter": "Acacia Log",
+    "stateAfter": "20492847",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "JUNGLE_SAPLING",
+    "mode": "normal",
+    "blockAfter": "Jungle Log",
+    "stateAfter": "21126662",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "SPRUCE_SAPLING",
+    "mode": "normal",
+    "blockAfter": "Spruce Log",
+    "stateAfter": "21465720",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "DARK_OAK_SAPLING",
+    "mode": "normal",
+    "blockAfter": "Dark Oak Sapling",
+    "stateAfter": "20704519",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "AZALEA",
+    "mode": "normal",
+    "blockAfter": "Azalea",
+    "stateAfter": "22170979",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "FLOWERING_AZALEA",
+    "mode": "normal",
+    "blockAfter": "Flowering Azalea",
+    "stateAfter": "22173496",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "CRIMSON_FUNGUS",
+    "mode": "normal",
+    "blockAfter": "Crimson Fungus",
+    "stateAfter": "22119183",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "WARPED_FUNGUS",
+    "mode": "normal",
+    "blockAfter": "Warped Fungus",
+    "stateAfter": "22126489",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "GLOW_LICHEN",
+    "mode": "normal",
+    "blockAfter": "Glow Lichen",
+    "stateAfter": "21893794",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "TALL_GRASS",
+    "mode": "normal",
+    "blockAfter": "Double Tallgrass",
+    "stateAfter": "20744903",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "FERN",
+    "mode": "normal",
+    "blockAfter": "Large Fern",
+    "stateAfter": "21156645",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "SMALL_DRIPLEAF",
+    "mode": "normal",
+    "blockAfter": "Big Dripleaf Stem",
+    "stateAfter": "21931977",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "BIG_DRIPLEAF_HEAD",
+    "mode": "normal",
+    "blockAfter": "Big Dripleaf Stem",
+    "stateAfter": "21931977",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "BIG_DRIPLEAF_STEM",
+    "mode": "normal",
+    "blockAfter": "Big Dripleaf Stem",
+    "stateAfter": "21931977",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "GRASS",
+    "mode": "normal",
+    "blockAfter": "Grass",
+    "stateAfter": "21058118",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "DIRT",
+    "mode": "normal",
+    "blockAfter": "Dirt",
+    "stateAfter": "20742760",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "NETHERRACK",
+    "mode": "normal",
+    "blockAfter": "Netherrack",
+    "stateAfter": "21239734",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "CRIMSON_NYLIUM",
+    "mode": "normal",
+    "blockAfter": "Crimson Nylium",
+    "stateAfter": "22121383",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "WARPED_NYLIUM",
+    "mode": "normal",
+    "blockAfter": "Warped Nylium",
+    "stateAfter": "22126948",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "SAND",
+    "mode": "normal",
+    "blockAfter": "Sand",
+    "stateAfter": "21405599",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "RED_SAND",
+    "mode": "normal",
+    "blockAfter": "Red Sand",
+    "stateAfter": "21371243",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "GRAVEL",
+    "mode": "normal",
+    "blockAfter": "Gravel",
+    "stateAfter": "21062456",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "CLAY",
+    "mode": "normal",
+    "blockAfter": "Clay Block",
+    "stateAfter": "20639448",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "SEA_PICKLE",
+    "mode": "normal",
+    "blockAfter": "Sea Pickle",
+    "stateAfter": "21417344",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "RED_MUSHROOM",
+    "mode": "normal",
+    "blockAfter": "Red Mushroom",
+    "stateAfter": "21359866",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "BROWN_MUSHROOM",
+    "mode": "normal",
+    "blockAfter": "Brown Mushroom",
+    "stateAfter": "20613080",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "DANDELION",
+    "mode": "normal",
+    "blockAfter": "Dandelion",
+    "stateAfter": "20686168",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "SUNFLOWER",
+    "mode": "normal",
+    "blockAfter": "Sunflower",
+    "stateAfter": "21544506",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "WHEAT",
+    "mode": "mature",
+    "blockAfter": "Wheat Block",
+    "stateAfter": "21575559",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "BEETROOTS",
+    "mode": "mature",
+    "blockAfter": "Beetroot Block",
+    "stateAfter": "20549335",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "SWEET_BERRY_BUSH",
+    "mode": "mature",
+    "blockAfter": "Sweet Berry Bush",
+    "stateAfter": "21545765",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "BAMBOO",
+    "mode": "blocked",
+    "blockAfter": "Bamboo",
+    "stateAfter": "20531783",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "GRASS",
+    "mode": "blocked",
+    "blockAfter": "Grass",
+    "stateAfter": "21058118",
+    "remaining": 64,
+    "levelEvent2005": false
+  },
+  {
+    "case": "DIRT",
+    "mode": "rooted",
+    "blockAfter": "Dirt",
+    "stateAfter": "20742763",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "NETHERRACK",
+    "mode": "nylium",
+    "blockAfter": "Crimson Nylium",
+    "stateAfter": "22121383",
+    "remaining": 63,
+    "levelEvent2005": true
+  },
+  {
+    "case": "SAND",
+    "mode": "water",
+    "blockAfter": "Sand",
+    "stateAfter": "21405599",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "RED_SAND",
+    "mode": "water",
+    "blockAfter": "Red Sand",
+    "stateAfter": "21371243",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "GRAVEL",
+    "mode": "water",
+    "blockAfter": "Gravel",
+    "stateAfter": "21062456",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "CLAY",
+    "mode": "water",
+    "blockAfter": "Clay Block",
+    "stateAfter": "20639448",
+    "remaining": 64,
+    "levelEvent2005": true
+  },
+  {
+    "case": "DIRT",
+    "mode": "water",
+    "blockAfter": "Dirt",
+    "stateAfter": "20742760",
+    "remaining": 64,
+    "levelEvent2005": true
+  }
+]

@@ -1,0 +1,176 @@
+diff --git a/cmd/bedrock-engineering-suite/golem_network.go b/cmd/bedrock-engineering-suite/golem_network.go
+index 1613f3d..49fc832 100644
+--- a/cmd/bedrock-engineering-suite/golem_network.go
++++ b/cmd/bedrock-engineering-suite/golem_network.go
+@@ -40,13 +40,17 @@ import (
+ const maxNetworkScenarioLine = 1 << 20
+ 
+ type networkScenarioRequest struct {
+-	Op       string          `json:"op"`
+-	ID       string          `json:"id,omitempty"`
+-	Message  string          `json:"message,omitempty"`
+-	Index    *int            `json:"index,omitempty"`
+-	Slot     *int            `json:"slot,omitempty"`
+-	Response json.RawMessage `json:"response,omitempty"`
+-	Duration string          `json:"duration,omitempty"`
++	X         int32           `json:"x,omitempty"`
++	Y         int32           `json:"y,omitempty"`
++	Z         int32           `json:"z,omitempty"`
++	RuntimeID uint32          `json:"runtime_id,omitempty"`
++	Op        string          `json:"op"`
++	ID        string          `json:"id,omitempty"`
++	Message   string          `json:"message,omitempty"`
++	Index     *int            `json:"index,omitempty"`
++	Slot      *int            `json:"slot,omitempty"`
++	Response  json.RawMessage `json:"response,omitempty"`
++	Duration  string          `json:"duration,omitempty"`
+ }
+ 
+ type networkScenarioResponse struct {
+@@ -586,7 +590,7 @@ func validateNetworkScenarioRequest(request networkScenarioRequest) error {
+ 		return errors.New("request field exceeds size limit")
+ 	}
+ 	switch request.Op {
+-	case "wait_form", "current_form", "select_form", "submit_form", "use_item", "chat", "wait", "stability", "observe", "report", "quit":
++	case "wait_form", "current_form", "select_form", "submit_form", "use_item", "use_block", "chat", "wait", "stability", "observe", "report", "quit":
+ 		return nil
+ 	default:
+ 		return fmt.Errorf("unsupported op %q", request.Op)
+@@ -616,6 +620,11 @@ func executeNetworkScenario(ctx context.Context, client *golemnet.Client, reques
+ 			return nil, false, errors.New("use_item requires slot")
+ 		}
+ 		return map[string]any{"used": true, "slot": *request.Slot}, false, client.UseItem(ctx, *request.Slot)
++	case "use_block":
++		if request.Slot == nil {
++			return nil, false, errors.New("use_block requires slot")
++		}
++		return map[string]any{"used": true}, false, client.UseBlock(ctx, *request.Slot, [3]int32{request.X, request.Y, request.Z}, request.RuntimeID)
+ 	case "chat":
+ 		return map[string]any{"sent": true}, false, client.Chat(request.Message)
+ 	case "wait":
+diff --git a/internal/experience/target.go b/internal/experience/target.go
+index 57d3a19..6025f34 100644
+--- a/internal/experience/target.go
++++ b/internal/experience/target.go
+@@ -72,6 +72,9 @@ func IsSelector(value string) bool {
+ // Resolve resolves experience:<name-or-uuid> through Minecraft services. A
+ // literal HOST:PORT is returned unchanged and does not perform authentication.
+ func Resolve(ctx context.Context, value string, live oauth2.TokenSource, httpClient *http.Client) (*Target, error) {
++	if value == "127.0.0.1:19142" {
++		return &Target{Selector: value, Address: "http://127.0.0.1:19142", Transport: "nethernet", Network: NewLocalNetherNetNetwork(), TokenSource: live}, nil
++	}
+ 	if !IsSelector(value) {
+ 		return &Target{Selector: value, Address: value, Transport: transportRakNet, TokenSource: live}, nil
+ 	}
+diff --git a/internal/golemnet/client.go b/internal/golemnet/client.go
+index ee85590..4f90146 100644
+--- a/internal/golemnet/client.go
++++ b/internal/golemnet/client.go
+@@ -46,6 +46,7 @@ const (
+ )
+ 
+ var (
++	auditBlockIDs    sync.Map
+ 	ErrClosed        = errors.New("golem network client is closed")
+ 	ErrEventBuffer   = errors.New("golem network event buffer is full")
+ 	ErrNoCurrentForm = errors.New("no form is currently available")
+@@ -171,8 +172,11 @@ type Client struct {
+ 	conn   *minecraft.Conn
+ 	hop    int
+ 
+-	inputMu     sync.Mutex
+-	inputPaused bool
++	inputMu              sync.Mutex
++	inputPaused          bool
++	auditPosition        mgl32.Vec3
++	auditYaw, auditPitch float32
++	auditTeleported      bool
+ 
+ 	events   chan Event
+ 	done     chan struct{}
+@@ -378,6 +382,9 @@ func (c *Client) readLoop() {
+ 				return
+ 			}
+ 		}
++		if update, ok := value.(*packet.UpdateBlock); ok && update.Layer == 0 {
++			auditBlockIDs.Store(update.Position, update.NewBlockRuntimeID)
++		}
+ 		c.observeInventory(value)
+ 		event := c.eventForPacket(value, hop)
+ 		if event.Kind == "" {
+@@ -578,6 +585,7 @@ func (c *Client) acknowledgeServerTeleport(conn *minecraft.Conn, move *packet.Mo
+ 	if current != conn {
+ 		return nil
+ 	}
++	c.auditPosition, c.auditYaw, c.auditPitch, c.auditTeleported = move.Position, move.Yaw, move.Pitch, true
+ 	clientData := conn.ClientData()
+ 	inputMode := clientData.CurrentInputMode
+ 	if inputMode <= packet.InputModeUndefined || inputMode >= packet.InputModeCount {
+@@ -630,6 +638,9 @@ func (c *Client) sendClientInputLocked(itemInteraction *protocol.UseItemTransact
+ 		return nil
+ 	}
+ 	data := conn.GameData()
++	if c.auditTeleported {
++		data.PlayerPosition, data.Yaw, data.Pitch = c.auditPosition, c.auditYaw, c.auditPitch
++	}
+ 	clientData := conn.ClientData()
+ 	inputMode := clientData.CurrentInputMode
+ 	if inputMode <= packet.InputModeUndefined || inputMode >= packet.InputModeCount {
+@@ -764,6 +775,57 @@ func (c *Client) UseItem(ctx context.Context, slot int) error {
+ 	return c.sendClientInputLocked(interaction)
+ }
+ 
++// UseBlock is a local audit harness extension for a controlled test server.
++func (c *Client) UseBlock(ctx context.Context, slot int, pos protocol.BlockPos, runtimeID uint32) error {
++	if err := ctx.Err(); err != nil {
++		return err
++	}
++	c.stateMu.Lock()
++	item, observed := c.inventory[uint32(slot)]
++	c.stateMu.Unlock()
++	if slot < 0 || slot > 8 || !observed || item.Stack.Count == 0 {
++		return errors.New("hotbar item not observed")
++	}
++	if runtimeID == 0 {
++		value, ok := auditBlockIDs.Load(pos)
++		if !ok {
++			return errors.New("target block update not observed")
++		}
++		runtimeID = value.(uint32)
++	}
++	c.inputMu.Lock()
++	defer c.inputMu.Unlock()
++	conn, _ := c.connection()
++	if conn == nil || c.inputPaused {
++		return ErrClosed
++	}
++	if err := conn.WritePacket(&packet.MobEquipment{
++		EntityRuntimeID: conn.GameData().EntityRuntimeID, NewItem: item,
++		InventorySlot: byte(slot), HotBarSlot: byte(slot), WindowID: 0,
++	}); err != nil {
++		return err
++	}
++	if err := conn.Flush(); err != nil {
++		return err
++	}
++	transaction := &protocol.UseItemTransactionData{
++		ActionType: protocol.UseItemActionClickBlock, TriggerType: protocol.TriggerTypePlayerInput,
++		BlockPosition: pos, BlockFace: 1, HotBarSlot: int32(slot), Hand: protocol.HandSlotMainHand,
++		HeldItem: item, Position: func() mgl32.Vec3 {
++			if c.auditTeleported {
++				return c.auditPosition
++			}
++			return conn.GameData().PlayerPosition
++		}(),
++		ClickedPosition: mgl32.Vec3{0.5, 1, 0.5}, BlockRuntimeID: runtimeID,
++		ClientPrediction: protocol.ClientPredictionSuccess, ClientCooldownState: protocol.ClientCooldownStateOff,
++	}
++	if err := conn.WritePacket(&packet.InventoryTransaction{TransactionData: transaction}); err != nil {
++		return err
++	}
++	return conn.Flush()
++}
++
+ func (c *Client) nextInputTick() uint64 {
+ 	c.stateMu.Lock()
+ 	c.inputTick++

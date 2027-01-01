@@ -1,0 +1,17 @@
+{
+  "crimsonnylium": {
+    "trials": 12,
+    "consumed": 7,
+    "levelEvent2005": 7
+  },
+  "warpednylium": {
+    "trials": 12,
+    "consumed": 12,
+    "levelEvent2005": 12
+  },
+  "darkoak": {
+    "trials": 12,
+    "consumed": 0,
+    "levelEvent2005": 0
+  }
+}

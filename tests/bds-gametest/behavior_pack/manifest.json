@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "BME disposable audit",
+    "description": "Local BDS GameTest",
+    "uuid": "86a45002-d463-43bf-9a8c-cd40402a618d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "f9713909-fc49-439e-9460-2d69b5819cb5",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-gametest",
+      "version": "1.0.0-beta"
+    }
+  ]
+}
