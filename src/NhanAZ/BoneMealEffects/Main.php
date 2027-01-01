@@ -14,7 +14,6 @@ use NhanAZ\BoneMealEffects\Behavior\Plant\General;
 use NhanAZ\BoneMealEffects\Behavior\Plant\Sapling;
 use NhanAZ\BoneMealEffects\Behavior\Plant\SeaPickle;
 use NhanAZ\BoneMealEffects\Particle\BoneMealEffectParticle;
-use NhanAZ\BoneMealEffects\Sound\BoneMealUseSound;
 use NhanAZ\BoneMealEffects\Utils\Math;
 use pocketmine\block\Block;
 use pocketmine\block\BlockTypeIds;
@@ -33,8 +32,7 @@ class Main extends PluginBase {
 	public static function onGrow(Block $block) : void {
 		$blockPos = $block->getPosition();
 		$world = $blockPos->getWorld();
-		$world->addParticle($blockPos, new BoneMealEffectParticle());
-		$world->addSound(Math::center($blockPos), new BoneMealUseSound());
+		$world->addParticle(Math::center($blockPos), new BoneMealEffectParticle());
 	}
 
 	public static function isUseBoneMeal(Item $item, int $action) : bool {
