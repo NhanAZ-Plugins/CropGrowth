@@ -14,7 +14,7 @@ The plugin adds the Bedrock bone meal sound and green particle event for support
 
 Underwater substrate effects are an approximation for shallow water. They do not add waterlogging or aquatic growth to Axolotl-PM. Direct sea pickle and unsupported flower interactions do not emit effects.
 
-The [behavior audit](docs/BEHAVIOR-AUDIT.md) lists individual blocks, observed packets, limitations and the roadmap for future server support.
+The [behavior audit](docs/BEHAVIOR-AUDIT.md) lists native block behavior, limitations and the roadmap. The [BDS audit](docs/BDS-AUDIT.md) records GameTest results and Suite packet observations.
 
 There are no commands, permissions or configuration options.
 
